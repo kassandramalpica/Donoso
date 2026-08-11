@@ -1,0 +1,793 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #ffffff;
+    font-family: 'Montserrat', sans-serif
+}
+
+/* BARRA */
+
+.cabecera{
+    width: 100%;
+    height: 90px;
+    background: #000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* MENU */
+
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 45px;
+
+    flex: 1;
+    justify-content: center;
+}
+
+.menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    position:relative;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:#E5A307;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:0;
+    height:3px;
+    background:#E5A307;
+    transition:.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* ACCIONES */
+
+.acciones{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:25px;
+}
+
+.btn-login{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+}
+
+.btn-login:hover{
+    color:#E5A307;
+}
+
+.btn-login::after{
+    display:none;
+}
+
+.acciones i{
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.acciones i:hover{
+    color:#E5A307;
+}
+
+
+/* ===== CONTENEDOR DE VIDEO ===== */
+.video-container {
+    width: 100%;
+    max-width: 2000px;
+    height: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.video-banner {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== PROMOCIONES DESTACADAS ===== */
+.promociones-destacadas {
+    background: #E5A307;
+    padding: 60px 5%;
+}
+
+.promociones-destacadas h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #ffffff;
+}
+
+.productos {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.producto-card {
+    width: 250px;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: .4s;
+}
+
+.producto-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.15);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    transition: .4s;
+}
+
+.producto-card:hover img {
+    transform: scale(1.08);
+}
+
+.descuento {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #000;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.producto-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.producto-card p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    min-height: 52px;
+    margin-bottom: 18px;
+}
+
+.precios {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.precio {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+}
+
+.precio-antiguo {
+    font-size: 16px;
+    color: #888;
+    text-decoration: line-through;
+}
+
+.imagen-producto {
+    position: relative;
+}
+
+.btn-agregar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #ffffff;
+    text-decoration: none;
+    transform: translate(-50%,-50%) scale(0);
+    opacity: 0;
+    transition: all .35s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    z-index: 20;
+    border: none;
+    outline: none;
+}
+
+.btn-agregar span {
+    font-size: 42px;
+    font-weight: 400;
+    color: #E5A307;
+    line-height: 1;
+    transition: .3s;
+}
+
+.btn-agregar:hover span {
+    color: #ffffff;
+}
+
+.producto-card:hover .btn-agregar {
+    opacity: 1;
+    transform: translate(-50%,-50%) scale(1);
+}
+
+.btn-agregar:hover {
+    background: #E5A307;
+}
+
+/* CATEGORÍAS PRINCIPALES */
+.categorias-seccion {
+    background: #000000;
+    padding: 60px 5%;
+    text-align: center;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.categorias-seccion h2 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.categorias-contenedor-global {
+    position: relative;
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.categorias-slider {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 20px 5px;
+    width: 100%;
+    -ms-overflow-style: none;  
+    scrollbar-width: none;  
+}
+
+.categorias-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.categoria-item {
+    width: calc((100% - 40px) / 3); 
+    min-width: calc((100% - 40px) / 3);
+    flex: 0 0 auto;
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    scroll-snap-align: start;
+    transition: transform 0.3s ease;
+}
+
+.categoria-item:hover {
+    transform: scale(1.02);
+}
+
+.categoria-imagen-wrapper {
+    width: 100%;
+    height: 220px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.categoria-imagen-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.categoria-item h3 {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #000000;
+    font-weight: bold;
+}
+
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: #000000;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    z-index: 10;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.flecha:hover {
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.flecha-izq { left: -25px; }
+.flecha-der { right: -25px; }
+
+/* SECCIÓN PRODUCTOS DESTACADOS */
+.productos-destacados-seccion {
+    padding: 60px 5%;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.productos-destacados-seccion h2 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 40px;
+    color: #000000;
+}
+
+.productos-destacados-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.card-destacada {
+    width: 280px;
+    height: 380px;
+    border: 3px solid #000000;
+    border-radius: 20px;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.3s ease;
+}
+
+.card-destacada:hover {
+    transform: scale(1.03);
+}
+
+.card-destacada h3 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.card-destacada img {
+    width: 85%;
+    height: auto;
+    object-fit: contain;
+}
+
+.btn-pedir {
+    display: block;
+    width: 85%;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 12px 0;
+    border-radius: 50px;
+    transition: background-color 0.3s;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-pedir:hover {
+    background-color: #E5A307;
+}
+
+/* FOOTER */
+.footer-donoso {
+    background-color: #E5A307;
+    color: #ffffff;
+    padding: 40px 80px 0px 80px;
+    box-sizing: border-box;
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-columna {
+    flex: 1;
+}
+
+.footer-logo {
+    max-height: 75px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-columna h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-columna ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0;
+}
+
+.footer-columna ul li {
+    margin-bottom: 12px;
+}
+
+.footer-columna ul li a {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-columna ul li a:hover {
+    color: #000000 !important;
+}
+
+.iconos-redes {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.iconos-redes a {
+    color: #ffffff;
+    font-size: 24px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.iconos-redes a:hover {
+    color: #000000;
+    transform: scale(1.1);
+}
+
+.btn-reclamaciones {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #ffffff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-reclamaciones:hover {
+    background-color: #ffffff;
+    color: #E5A307;
+}
+
+.footer-bottom {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.creditos-equipo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logo-creditos {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.creditos-equipo span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1;
+    margin: 0;
+}
+/* ===================================================
+   RESPONSIVE & MENÚ HAMBURGUESA (MÓVILES)
+   =================================================== */
+
+/* Ocultar el botón hamburguesa por defecto en Desktop */
+.menu-toggle {
+    display: none;
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Media Query para pantallas menores a 768px */
+@media screen and (max-width: 768px) {
+
+    /* --- BARRA Y NAVEGACIÓN --- */
+    .cabecera {
+        padding: 0 20px;
+        height: 75px;
+    }
+
+    .menu-toggle {
+        display: block; /* Muestra el icono hamburguesa */
+    }
+
+    /* Ocultar el menú tradicional y posicionarlo para cuando sea visible */
+    .menu {
+        position: fixed;
+        top: 75px;
+        left: -100%; /* Oculto fuera de pantalla */
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 40px;
+        gap: 30px;
+        transition: left 0.4s ease;
+        z-index: 999;
+    }
+
+    /* Clase activa que desplegará el menú desde JavaScript */
+    .menu.active {
+        left: 0;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+
+    .acciones .btn-login {
+        font-size: 13px;
+    }
+
+    /* --- VIDEO CONTAINER --- */
+    .video-container {
+        height: 250px;
+        margin-top: 75px; /* Compensa la cabecera fija */
+    }
+
+    /* --- PROMOCIONES DESTACADAS --- */
+    .promociones-destacadas {
+        padding: 40px 15px;
+    }
+
+    .promociones-destacadas h2 {
+        font-size: 22px;
+    }
+
+    .producto-card {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    /* Forzar visibilidad del botón "+" en touch (móviles) */
+    .btn-agregar {
+        opacity: 1 !important;
+        transform: translate(-50%, -50%) scale(1) !important;
+    }
+
+    /* --- CATEGORÍAS PRINCIPALES --- */
+    .categorias-seccion {
+        padding: 40px 15px;
+    }
+
+    .categorias-seccion h2 {
+        font-size: 22px;
+    }
+
+    .categoria-item {
+        width: 70%;
+        min-width: 70%; /* Muestra una tarjeta casi completa para deslizar */
+    }
+
+    .flecha {
+        display: none; /* En móvil se usa swipe táctil */
+    }
+
+    /* --- PRODUCTOS DESTACADOS --- */
+    .productos-destacados-seccion {
+        padding: 40px 15px;
+    }
+
+    .productos-destacados-seccion h2 {
+        font-size: 22px;
+    }
+
+    .card-destacada {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    /* --- FOOTER --- */
+    .footer-donoso {
+        padding: 40px 20px 0px 20px;
+    }
+
+    .footer-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .iconos-redes {
+        justify-content: center;
+    }
+
+    .creditos-equipo {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 768px) {
+
+    .cabecera {
+        padding: 0 15px;
+        height: 75px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* 1. Botón Hamburguesa: Se posiciona PRIMERO */
+    .menu-toggle {
+        display: block !important;
+        order: 1; /* Pasa a la primera posición a la izquierda */
+        font-size: 18px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    /* 2. Logo: Se posiciona SEGUNDO (al lado de la hamburguesa) */
+    .logo {
+        order: 2; /* Pasa a la segunda posición */
+        margin-right: auto; /* Empuja las acciones (login/carrito) hacia la derecha */
+        margin-left: 15px;  /* Separa el logo de las 3 líneas */
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    /* 3. Menú Desplegable: Mantiene su funcionamiento fuera del flujo principal */
+    .menu {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 40px;
+        gap: 30px;
+        transition: left 0.4s ease;
+        z-index: 999;
+    }
+
+    .menu.active {
+        left: 0;
+    }
+
+    /* 4. Acciones (Login y Carrito): Se posicionan AL FINAL a la derecha */
+    .acciones {
+        order: 3; /* Pasa a la última posición */
+        gap: 15px;
+    }
+
+    .acciones .btn-login {
+        font-size: 12px;
+    }
+}

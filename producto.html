@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="productoestilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="cabecera">
+
+    <div class="logo">
+    <a href="index.html">
+        <img src="imagenes/logo donoso.jpg" alt="Logo Donoso"></a>
+    <h2></h2>
+</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <nav class="menu">
+        <a href="menu.html">MENU</a>
+        <a href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contactos.html">CONTACTO</a>
+    </nav>
+
+    <div class="acciones">
+        <a href="#" class="btn-login">INICIAR SESIÓN</a>
+        <i class="fa-solid fa-cart-shopping"></i>
+    </div>
+
+</header>
+
+<div class="contenedor-producto">
+
+    <!-- IZQUIERDA -->
+    <div class="producto-info">
+
+        <h1 id="nombre"></h1>
+         <div class="imagen-sticky">
+        <img id="imagen" src="imagenes/super oso.png" alt="Burger">
+    </div>
+
+        <h2 id="precio">S/.19.90</h2>
+
+        <p id="descripcion">
+            Dos Carnes, Pan Brioche, Lechuga, Tomate, Queso Cheedar y Bacon
+        </p>
+
+    </div>
+
+    <!-- DERECHA -->
+    <div class="personalizar">
+
+        <h2>Personaliza tu burger</h2>
+
+        <div class="subtitulo">
+            <span>Seleccione</span>
+            <span class="obligatorio">Obligatorio</span>
+        </div>
+
+        <div class="grupo">
+            <div class="grupo-titulo">Complementos</div>
+
+            <label class="opcion">
+                <span>Papas pequeñas</span>
+                <input type="radio" name="papas">
+            </label>
+
+            <label class="opcion">
+                <span>Papas medianas</span>
+                <input type="radio" name="papas">
+            </label>
+
+            <label class="opcion">
+                <span>Papas grandes</span>
+                <input type="radio" name="papas">
+            </label>
+        </div>
+
+        <div class="grupo">
+            <div class="grupo-titulo">Adicionales</div>
+
+            <label class="opcion">
+                <span>Extra cheese</span>
+                <div class="derecha-opcion">
+                    <span class="extra">+ s/2.00</span>
+                    <input type="checkbox">
+                </div>
+            </label>
+
+            <label class="opcion">
+                <span>Extra bacon</span>
+                <div class="derecha-opcion">
+                    <span class="extra">+ s/2.00</span>
+                    <input type="checkbox">
+                </div>
+            </label>
+        </div>
+
+        <div class="subtitulo">
+            <span></span>
+            <span class="obligatorio">Obligatorio</span>
+        </div>
+
+        <div class="grupo">
+            <div class="grupo-titulo">Bebidas</div>
+
+            <label class="opcion">
+                <span>Coca Cola 500ml</span>
+                <input type="radio" name="bebida">
+            </label>
+
+            <label class="opcion">
+                <span>Fanta 500 ml</span>
+                <input type="radio" name="bebida">
+            </label>
+
+            <label class="opcion">
+                <span>Sprite 500ml</span>
+                <input type="radio" name="bebida">
+            </label>
+
+            <label class="opcion">
+                <span>Inca Kola 500ml</span>
+                <input type="radio" name="bebida">
+            </label>
+        </div>
+
+        <div class="grupo">
+            <div class="grupo-titulo">Salsas</div>
+
+            <label class="opcion">
+                <span>Extra Salsa Donoso</span>
+                <div class="derecha-opcion">
+                    <span class="extra">+ s/2.00</span>
+                    <input type="checkbox">
+                </div>
+            </label>
+
+            <label class="opcion">
+                <span>Extra Mayonesa</span>
+                <div class="derecha-opcion">
+                    <span class="extra">+ s/2.00</span>
+                    <input type="checkbox">
+                </div>
+            </label>
+
+            <label class="opcion">
+                <span>Ketchup</span>
+                <input type="checkbox">
+            </label>
+
+            <label class="opcion">
+                <span>Ají</span>
+                <input type="checkbox">
+            </label>
+        </div>
+
+    </div>
+</div>
+
+<!-- BARRA INFERIOR FIJA -->
+<div class="barra-inferior">
+
+    <div class="cantidad">
+    <button id="btn-menos" type="button">−</button>
+
+    <span id="cantidad-numero">1</span>
+
+    <button id="btn-mas" type="button">+</button>
+</div>
+
+    <button id="btn-agregar" class="btn-agregar">
+    <span id="texto-agregar">Agregar S/19.90</span>
+</button>
+
+</div>
+
+<script>
+window.addEventListener("DOMContentLoaded", () => {
+    // 1. Cargar datos iniciales desde el localStorage
+    const nombre = localStorage.getItem("nombre") || "La SuperOso";
+    const imagen = localStorage.getItem("imagen") || "imagenes/super oso.png";
+    const precioBase = parseFloat(localStorage.getItem("precio")) || 19.90;
+    const descripcion = localStorage.getItem("descripcion") || "";
+
+    // 2. Colocar datos en el HTML
+    const elNombre = document.getElementById("nombre");
+    const elImagen = document.getElementById("imagen");
+    const elPrecio = document.getElementById("precio");
+    const elDescripcion = document.getElementById("descripcion");
+
+    if (elNombre) elNombre.textContent = nombre;
+    if (elImagen) elImagen.src = imagen;
+    if (elPrecio) elPrecio.textContent = `S/.${precioBase.toFixed(2)}`;
+    if (elDescripcion) elDescripcion.textContent = descripcion;
+
+    // 3. Variables para el cálculo[cite: 2]
+    let cantidad = 1;
+    const cantidadNumero = document.getElementById("cantidad-numero");
+    const textoAgregar = document.getElementById("texto-agregar");
+    const inputsPersonalizar = document.querySelectorAll('.personalizar input');
+
+    // Función para calcular la suma de adiciones (+ s/2.00) y multiplicar por la cantidad[cite: 2]
+    function calcularPrecioTotalUnitario() {
+        let extraTotal = 0;
+
+        // Recorrer todos los checkbox/radios seleccionados
+        const seleccionados = document.querySelectorAll('.personalizar input:checked');
+        seleccionados.forEach(input => {
+            const contenedorOp = input.closest('.opcion');
+            if (contenedorOp) {
+                const elExtra = contenedorOp.querySelector('.extra');
+                if (elExtra) {
+                    // Extrae el número del texto (ejemplo: "+ s/2.00" -> 2.00)
+                    const textoExtra = elExtra.textContent;
+                    const valorExtra = parseFloat(textoExtra.replace(/[^0-9.]/g, '')) || 0;
+                    extraTotal += valorExtra;
+                }
+            }
+        });
+
+        return precioBase + extraTotal;
+    }
+
+    // Actualiza la barra inferior con el nuevo precio sumado[cite: 2]
+    function actualizarBotonAgregar() {
+        if (cantidadNumero) cantidadNumero.textContent = cantidad;
+        
+        const precioUnitarioConExtras = calcularPrecioTotalUnitario();
+        const precioTotal = (precioUnitarioConExtras * cantidad).toFixed(2);
+        
+        if (textoAgregar) {
+            textoAgregar.textContent = `Agregar S/${precioTotal}`;
+        }
+    }
+
+    // Escuchar cambios en cualquier opción (checkbox o radio)[cite: 2]
+    inputsPersonalizar.forEach(input => {
+        input.addEventListener("change", () => {
+            actualizarBotonAgregar();
+        });
+    });
+
+    // Control de botones + y -[cite: 2]
+    const btnMas = document.getElementById("btn-mas");
+    const btnMenos = document.getElementById("btn-menos");
+
+    if (btnMas) {
+        btnMas.addEventListener("click", () => {
+            cantidad++;
+            actualizarBotonAgregar();
+        });
+    }
+
+    if (btnMenos) {
+        btnMenos.addEventListener("click", () => {
+            if (cantidad > 1) {
+                cantidad--;
+                actualizarBotonAgregar();
+            }
+        });
+    }
+
+    // Inicializar total por primera vez[cite: 2]
+    actualizarBotonAgregar();
+
+    // 4. Validación de campos Obligatorios y Redirección[cite: 2]
+    const btnAgregar = document.getElementById("btn-agregar");
+    if (btnAgregar) {
+        btnAgregar.addEventListener("click", (e) => {
+            e.preventDefault();
+
+            // VALIDACIÓN: Verificar los grupos marcados como "Obligatorio" (Papas y Bebidas)[cite: 2]
+            const papasSeleccionada = document.querySelector('input[name="papas"]:checked');
+            const bebidaSeleccionada = document.querySelector('input[name="bebida"]:checked');
+
+            if (!papasSeleccionada) {
+                alert("Por favor, selecciona una opción en 'Complementos' (Obligatorio).");
+                return;
+            }
+
+            if (!bebidaSeleccionada) {
+                alert("Por favor, selecciona una opción en 'Bebidas' (Obligatorio).");
+                return;
+            }
+
+            // Recolectar textos de las opciones elegidas para el resumen
+            let opcionesElegidas = [];
+            const seleccionados = document.querySelectorAll('.personalizar input:checked');
+            
+            seleccionados.forEach(input => {
+                const contenedorOp = input.closest('.opcion');
+                if (contenedorOp) {
+                    const spanTexto = contenedorOp.querySelector('span');
+                    if (spanTexto) {
+                        opcionesElegidas.push(spanTexto.textContent.trim());
+                    }
+                }
+            });
+
+            const precioFinalUnitario = calcularPrecioTotalUnitario();
+
+            // Objeto a guardar en el carrito[cite: 2]
+            const productoAgregado = {
+                nombre: nombre,
+                imagen: imagen,
+                precio: precioFinalUnitario,
+                descripcion: opcionesElegidas.join(", "),
+                cantidad: cantidad
+            };
+
+            // Guardar producto en el carrito[cite: 2]
+            let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+            carrito.push(productoAgregado);
+            localStorage.setItem("carrito", JSON.stringify(carrito));
+
+            // Pasar al resumen en carrito.html[cite: 1, 2]
+            window.location.href = "carrito.html";
+        });
+    }
+});
+</script>
+<script>
+    const menu = document.querySelector(".menu");
+    const boton = document.querySelector(".menu-toggle");
+
+    if (boton && menu) {
+        boton.addEventListener("click", () => {
+            menu.classList.toggle("active");
+
+            // Cambia el icono entre 3 líneas y la X
+            const icono = boton.querySelector("i");
+            if (icono) {
+                icono.classList.toggle("fa-bars");
+                icono.classList.toggle("fa-xmark");
+            }
+        });
+    }
+</script>
+</body>
+</html>

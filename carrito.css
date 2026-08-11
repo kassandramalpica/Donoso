@@ -1,0 +1,845 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ==========================================
+   BARRA DE NAVEGACIÓN (CABECERA)
+   ========================================== */
+.cabecera {
+    width: 100%;
+    height: 90px;
+    background: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    flex: 1;
+    justify-content: center;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    position: relative;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #E5A307;
+}
+
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 3px;
+    background: #E5A307;
+    transition: 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 25px;
+}
+
+.btn-login {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn-login:hover {
+    color: #E5A307;
+}
+
+.btn-login::after {
+    display: none;
+}
+
+.acciones i {
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.acciones i:hover {
+    color: #E5A307;
+}
+
+/* ==========================================
+   ESTRUCTURA PRINCIPAL DEL CHECKOUT
+   ========================================== */
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 130px 40px 40px;
+}
+
+.checkout-container {
+    display: flex;
+    gap: 50px;
+    width: 100%;
+    max-width: 1400px;
+    background: #ffffff;
+    padding: 0;
+    border-radius: 0;
+    border: none;
+}
+
+.checkout-pasos {
+    flex: 1.2;
+}
+
+/* ==========================================
+   PASOS HEADER
+   ========================================== */
+.pasos-header {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    margin-bottom: 35px;
+}
+
+.paso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #777;
+    font-size: 14px;
+}
+
+.paso-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #666;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.paso.active .paso-num {
+    background-color: #E5A307;
+}
+
+.paso.active .paso-texto {
+    color: #E5A307;
+    border-bottom: 2px solid #E5A307;
+    padding-bottom: 2px;
+    font-weight: 700;
+}
+
+.paso-sep {
+    font-size: 18px;
+    font-weight: 500;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+.paso.active .paso-sep {
+    color: #E5A307;
+}
+
+/* ==========================================
+   FORMULARIOS Y CAMPOS (AMBOS A LA MISMA ALTURA/ANCHO)
+   ========================================== */
+.form-seccion h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.form-seccion .subtitulo {
+    font-size: 13px;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.form-seccion label {
+    display: block;
+    font-size: 13px;
+    color: #222;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+#form-correo, #form-envio, .campo-grupo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+/* Barra de escribir e inputs con el mismo ancho que la barra de envío */
+.form-seccion input[type="email"],
+.form-seccion input[type="text"] {
+    width: 100%;
+    max-width: 680px; /* <--- Mismo largo que la barra toggle de arriba */
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid #E5A307;
+    color: #000000;
+    font-weight: 600;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-seccion input[type="email"]:focus,
+.form-seccion input[type="text"]:focus {
+    background-color: #ffffff;
+    border-color: #E5A307;
+}
+
+.form-seccion input::placeholder {
+    color: #e5a307a8;
+    opacity: 1;
+}
+
+/* Botón Continuar */
+.btn-continuar {
+    display: block;
+    margin-top: 25px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-continuar:hover {
+    background-color: #E5A307;
+}
+
+/* ==========================================
+   TOGGLE ENVÍO / RETIRO EN TIENDA (MISMO ANCHO QUE INPUT)
+   ========================================== */
+.toggle-metodo {
+    display: flex;
+    width: 100%;
+    max-width: 680px; /* <--- Mismo largo exacto */
+    background: #ffffff;
+    border: 1.5px solid #E5A307;
+    border-radius: 30px;
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+}
+
+.btn-toggle {
+    flex: 1;
+    text-align: center;
+    border: none;
+    background: transparent;
+    padding: 12px 28px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    color: #000000;
+    transition: all 0.3s ease;
+}
+
+.btn-toggle.active {
+    background-color: #E5A307;
+    color: #ffffff;
+    border-radius: 28px;
+}
+
+.link-ubicacion {
+    display: inline-block;
+    margin-top: 10px;
+    color: #E5A307;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* ==========================================
+   TARJETA DE TIENDA
+   ========================================== */
+.tarjeta-tienda {
+    background: #ffffff;
+    border: 1px solid #E5A307;
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.badge-tienda {
+    background-color: #e5a207d7;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contenido-tienda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.info-tienda h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.info-icon {
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+}
+
+.direccion-tienda {
+    font-size: 13px;
+    color: #555555;
+    font-weight: 500;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.status-abierto {
+    background-color: #eaf5ea;
+    color: #2e7d32;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+/* ==========================================
+   OPCIONES DE PAGO (TEXTO Y CÍRCULO ALINEADOS)
+   ========================================== */
+.opciones-pago {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.opcion-pago-item {
+    display: flex !important;
+    align-items: center !important; /* Centra verticalmente */
+    gap: 15px;
+    width: 100%;
+    max-width: 680px; /* <--- Mismo largo exacto que tus inputs de arriba */
+    border: 1px solid #000000;
+    border-radius: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    margin-bottom: 0 !important; /* Evita herencia de márgenes */
+}
+
+.opcion-pago-item:hover {
+    border-color: #b0b0b0;
+}
+
+.opcion-pago-item input[type="radio"] {
+    display: none !important;
+}
+
+.radio-circulo {
+    width: 22px ;
+    height: 22px ;
+    min-width: 22px ;
+    min-height: 22px ;
+    border: 1.5px solid #000000;
+    border-radius: 50%;
+    background-color: #ffffff;
+    display: flex ;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.opcion-texto {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333333;
+    line-height: 1 !important; /* Centrado perfecto sin desfase */
+    margin: 0 !important;
+}
+
+/* Estado activo */
+.opcion-pago-item input[type="radio"]:checked + .radio-circulo {
+    background-color: #E5A307;
+    border-color: #E5A307;
+}
+
+.opcion-pago-item:has(input[type="radio"]:checked) {
+    border-color: #E5A307;
+}
+
+/* ==========================================
+   RESUMEN DE COMPRA (DERECHA)
+   ========================================== */
+.resumen-card {
+    flex: 1;
+    border: 1.5px solid #E5A307;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.resumen-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+.item-producto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.item-producto img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.item-detalles {
+    flex: 1;
+}
+
+.item-detalles h3 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.item-detalles p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 3px;
+}
+
+.item-precio {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.linea-divisora {
+    border: 0;
+    border-top: 1px solid #e5a207b3;
+    margin: 15px 0;
+}
+
+.totales-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.fila-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #444;
+}
+
+.total-final {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.total-final span {
+    font-size: 18px;
+    font-weight: 650;
+    color: #222222;
+}
+
+.total-final strong,
+#total-monto {
+    font-size: 22px;
+    font-weight: 750;
+    color: #000000;
+}
+
+/* ==========================================
+   BOTÓN FINALIZAR COMPRA
+   ========================================== */
+.btn-finalizar {
+    width: 100%;
+    margin-top: 20px;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-finalizar:hover {
+    background-color: #E5A307 !important; /* Cambia a amarillo y mantiene texto blanco */
+}
+
+/* ==========================================
+   MAPA CON CORTE EXACTO DE ALTURA
+   ========================================== */
+.mapa-card {
+    flex: 1;
+    height: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #E5A307;
+    margin-top: 0;
+}
+
+.mapa-card iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ==========================================
+   FOOTER INFERIOR (CRÉDITOS + REDES SOCIALES)
+   ========================================== */
+.footer-inferior {
+    width: 100%;
+    background-color: #E5A307;
+    border-top: 1px solid #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-sizing: border-box;
+    margin-top: auto;
+}
+
+/* Sección de créditos a la izquierda */
+.creditos-equipo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-creditos {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.creditos-equipo span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Contenedor de íconos a la derecha */
+.redes-sociales {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.social-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #E5A307;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #000000;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   RESPONSIVE (TABLETS Y MÓVILES)
+   ========================================== */
+
+/* TABLETS (Máx 1024px) */
+@media screen and (max-width: 1024px) {
+    .checkout-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .main-wrapper {
+        padding: 110px 20px 40px;
+    }
+
+    .form-seccion input[type="email"],
+    .form-seccion input[type="text"],
+    .toggle-metodo,
+    .tarjeta-tienda,
+    .opcion-pago-item {
+        max-width: 100%;
+    }
+
+    .mapa-card {
+        height: 380px;
+    }
+}
+
+/* MÓVILES (Máx 768px) */
+@media screen and (max-width: 768px) {
+
+    /* --- CABECERA MÓVIL --- */
+    .cabecera {
+        padding: 0 16px;
+        height: 75px;
+    }
+
+    .menu-toggle {
+        display: block !important;
+        color: #ffffff;
+        font-size: 22px;
+        cursor: pointer;
+        order: 1;
+    }
+
+    .logo {
+        order: 2;
+        margin-right: auto;
+        margin-left: 12px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .acciones {
+        order: 3;
+        gap: 12px;
+    }
+
+    .btn-login {
+        font-size: 12px;
+    }
+
+    /* MENÚ DESPLEGABLE */
+    .menu {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: rgba(0, 0, 0, 0.96);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 40px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        z-index: 998;
+        pointer-events: none;
+    }
+
+    .menu.active {
+        left: 0;
+        pointer-events: auto;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    .main-wrapper {
+        padding: 95px 15px 30px;
+    }
+
+    /* BARRA DE PASOS (1 -> 2 -> 3) */
+    .pasos-header {
+        gap: 10px;
+        justify-content: space-between;
+        margin-bottom: 25px;
+        width: 100%;
+    }
+
+    .paso {
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .paso-num {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+
+    .paso-sep {
+        font-size: 14px;
+    }
+
+    /* FORMULARIOS */
+    .form-seccion h2 {
+        font-size: 20px;
+    }
+
+    .form-seccion .subtitulo {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .btn-continuar {
+        width: 100%;
+        padding: 14px;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    /* TOGGLE ENVÍO / RETIRO */
+    .toggle-metodo {
+        border-radius: 20px;
+    }
+
+    .btn-toggle {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .btn-toggle.active {
+        border-radius: 18px;
+    }
+
+    /* TARJETA TIENDA Y PAGOS */
+    .tarjeta-tienda {
+        padding: 15px;
+    }
+
+    .info-tienda h3 {
+        font-size: 16px;
+    }
+
+    .opcion-pago-item {
+        padding: 12px 15px;
+    }
+
+    .opcion-texto {
+        font-size: 14px;
+    }
+
+    /* RESUMEN DE COMPRA */
+    .resumen-card {
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    .mapa-card {
+        height: 300px;
+        border-radius: 16px;
+    }
+
+    /* FOOTER */
+    .footer-inferior {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    .creditos-equipo {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .creditos-equipo span {
+        font-size: 12px;
+    }
+}

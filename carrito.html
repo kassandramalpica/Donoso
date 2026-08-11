@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Donoso</title>
+    <title>Document</title>
+    <link rel="stylesheet" href="carrito.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="cabecera">
+
+    <div class="logo">
+    <a href="index.html">
+        <img src="imagenes/logo donoso.jpg" alt="Logo Donoso"></a>
+    <h2></h2>
+</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <nav class="menu">
+        <a href="menu.html">MENU</a>
+        <a href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contactos.html">CONTACTO</a>
+    </nav>
+
+    <div class="acciones">
+        <a href="#" class="btn-login">INICIAR SESIÓN</a>
+        <i class="fa-solid fa-cart-shopping"></i>
+    </div>
+
+</header>
+
+    <!-- MAIN CHECKOUT -->
+    <main class="main-wrapper">
+        <div class="checkout-container">
+            
+            <!-- COLUMNA IZQUIERDA -->
+            <section class="checkout-pasos">
+                
+                <!-- INDICADOR DE PASOS -->
+                <div class="pasos-header">
+                    <div class="paso active" id="indicador-paso1">
+                        <span class="paso-num">1</span>
+                        <span class="paso-texto">Mi pedido</span>
+                        <i class="fa-solid fa-angle-right paso-sep"></i>
+                    </div>
+
+                    <div class="paso" id="indicador-paso2">
+                        <span class="paso-num">2</span>
+                        <span class="paso-texto">Envío</span>
+                        <i class="fa-solid fa-angle-right paso-sep"></i>
+                    </div>
+
+                    <div class="paso" id="indicador-paso3">
+                        <span class="paso-num">3</span>
+                        <span class="paso-texto">Pago</span>
+                        <i class="fa-solid fa-angle-right paso-sep"></i>
+                    </div>
+                </div>
+
+                <!-- PASO 1 -->
+                <div id="vista-paso1" class="form-seccion">
+                    <h2>Ingresa tu correo</h2>
+                    <p class="subtitulo">Para recibir el resumen de compra</p>
+                    
+                    <form id="form-correo">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" placeholder="Ej. nombre@gmail.com" required>
+                        
+                        <button type="submit" class="btn-continuar">Continuar compra</button>
+                    </form>
+                </div>
+
+                <!-- PASO 2 -->
+                <div id="vista-paso2" class="form-seccion oculto">
+                    <h2 id="titulo-paso2">Ingresa tu dirección</h2>
+                    
+                    <div class="toggle-metodo">
+                        <button type="button" id="btn-domicilio" class="btn-toggle active">Envío a domicilio</button>
+                        <button type="button" id="btn-retiro" class="btn-toggle">Retiro en tienda</button>
+                    </div>
+
+                    <form id="form-envio">
+                        <!-- OPCIÓN 1: ENVÍO A DOMICILIO -->
+                        <div id="bloque-domicilio" class="campo-grupo">
+                            <label for="direccion">Busca tu dirección</label>
+                            <input type="text" id="direccion" class="input-ubicacion" placeholder="Escribe tu ubicación" required>
+                            <a href="#" class="link-ubicacion" id="btn-usar-ubicacion">
+                                <i class="fa-solid fa-crosshairs"></i> Usa mi ubicación actual
+                            </a>
+                        </div>
+
+                        <!-- OPCIÓN 2: RETIRO EN TIENDA -->
+                        <div id="bloque-retiro" class="campo-grupo oculto">
+                            <div class="tarjeta-tienda">
+                                <span class="badge-tienda">LOCAL PRINCIPAL</span>
+
+                                <div class="contenido-tienda">
+                                    <div class="info-tienda">
+                                        <h3>Donoso - Surco <i class="fa-solid fa-circle-info info-icon"></i></h3>
+                                        <p class="direccion-tienda">Jr. José Nicolás Rodrigo 101, Santiago de Surco</p>
+                                        <span class="status-abierto">Abierto</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-continuar">Continuar compra</button>
+                    </form>
+                </div>
+
+                <!-- PASO 3 -->
+                <div id="vista-paso3" class="form-seccion oculto">
+                    <h2>Escoge tu forma de pago</h2>
+                    <p class="subtitulo">Elige tu método de pago preferido</p>
+
+                    <form id="form-pago">
+                        <div class="opciones-pago">
+                            <label class="opcion-pago-item">
+                                <input type="radio" name="metodo_pago" value="Pago con tarjeta" checked>
+                                <span class="radio-circulo"></span>
+                                <span class="opcion-texto">Pago con tarjeta</span>
+                            </label>
+
+                            <label class="opcion-pago-item">
+                                <input type="radio" name="metodo_pago" value="Pago con Yape">
+                                <span class="radio-circulo"></span>
+                                <span class="opcion-texto">Pago con Yape</span>
+                            </label>
+
+                            <label class="opcion-pago-item">
+                                <input type="radio" name="metodo_pago" value="Pago presencial POS">
+                                <span class="radio-circulo"></span>
+                                <span class="opcion-texto">Pago presencial POS</span>
+                            </label>
+
+                            <label class="opcion-pago-item">
+                                <input type="radio" name="metodo_pago" value="Pago presencial efectivo">
+                                <span class="radio-circulo"></span>
+                                <span class="opcion-texto">Pago presencial efectivo</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+
+            <!-- COLUMNA DERECHA -->
+            <section id="resumen-derecha" class="resumen-card">
+                <h2>Resumen de Compra</h2>
+
+                <div id="lista-productos" class="lista-productos"></div>
+
+                <hr class="linea-divisora">
+
+                <div class="totales-detalles">
+                    <div class="fila-total">
+                        <span>Subtotal</span>
+                        <span id="subtotal-monto">S/.0.00</span>
+                    </div>
+
+                    <div class="fila-total">
+                        <span>Costo de envío</span>
+                        <span id="envio-monto">S/.5.00</span>
+                    </div>
+
+                    <div class="fila-total total-final">
+                        <span>Total</span>
+                        <strong id="total-monto">S/.0.00</strong>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-finalizar-pago" class="btn-finalizar oculto">Pagar y finalizar compra</button>
+            </section>
+
+            <!-- MAPA DERECHA -->
+            <section id="mapa-derecha" class="mapa-card oculto">
+                <iframe 
+                    id="mapa-iframe"
+                    src="https://maps.google.com/maps?q=Lima,Peru&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                    frameborder="0" 
+                    scrolling="no">
+                </iframe>
+            </section>
+
+        </div>
+    </main>
+    <!-- JS DE NAVEGACIÓN Y REDIRECCIÓN -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+    // 1. MENÚ RESPONSIVE CON CAMBIO A X
+    const menu = document.querySelector(".menu");
+    const boton = document.querySelector(".menu-toggle");
+
+    if (boton && menu) {
+        boton.addEventListener("click", () => {
+            menu.classList.toggle("active");
+
+            // Cambia el icono entre 3 líneas y la X
+            const icono = boton.querySelector("i");
+            if (icono) {
+                icono.classList.toggle("fa-bars");
+                icono.classList.toggle("fa-xmark");
+            }
+        });
+    }
+
+    // 2. LÓGICA DEL CHECKOUT (PASOS, MAPA Y PRECIOS)
+    const indPaso1 = document.getElementById("indicador-paso1");
+    const indPaso2 = document.getElementById("indicador-paso2");
+    const indPaso3 = document.getElementById("indicador-paso3");
+
+    const vistaPaso1 = document.getElementById("vista-paso1");
+    const vistaPaso2 = document.getElementById("vista-paso2");
+    const vistaPaso3 = document.getElementById("vista-paso3");
+
+    const resumenDerecha = document.getElementById("resumen-derecha");
+    const mapaDerecha = document.getElementById("mapa-derecha");
+    const btnFinalizarPago = document.getElementById("btn-finalizar-pago");
+
+    const tituloPaso2 = document.getElementById("titulo-paso2");
+    const bloqueDomicilio = document.getElementById("bloque-domicilio");
+    const bloqueRetiro = document.getElementById("bloque-retiro");
+    const mapaIframe = document.getElementById("mapa-iframe");
+
+    const formCorreo = document.getElementById("form-correo");
+    const formEnvio = document.getElementById("form-envio");
+    const emailInput = document.getElementById("email");
+    const inputDireccion = document.getElementById("direccion");
+    const btnDomicilio = document.getElementById("btn-domicilio");
+    const btnRetiro = document.getElementById("btn-retiro");
+
+    const listaProductos = document.getElementById("lista-productos");
+    const totalEl = document.getElementById("total-monto");
+    const subtotalEl = document.getElementById("subtotal-monto");
+    const envioEl = document.getElementById("envio-monto");
+
+    let metodoEnvio = "domicilio";
+    let costoEnvio = 5.00;
+    const direccionTienda = "Jr Jose Nicolas Rodrigo 101, Santiago de Surco, Lima, Peru";
+
+    // Cargar productos
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    let subtotal = 0;
+
+    if (carrito.length === 0) {
+        carrito = [
+            { nombre: "La SuperOso", descripcion: "2 Burgers, Bacon, Cheese", precio: 19.90, cantidad: 1, imagen: "imagenes/hamburguesa.png" }
+        ];
+    }
+
+    if (listaProductos) {
+        listaProductos.innerHTML = "";
+        carrito.forEach(prod => {
+            const itemTotal = prod.precio * prod.cantidad;
+            subtotal += itemTotal;
+            listaProductos.innerHTML += `
+                <div class="item-producto">
+                    <img src="${prod.imagen}" alt="${prod.nombre}" onerror="this.src='https://via.placeholder.com/65'">
+                    <div class="item-detalles">
+                        <h3>${prod.nombre}</h3>
+                        <p>${prod.cantidad > 1 ? prod.cantidad + 'x ' : ''}${prod.descripcion}</p>
+                    </div>
+                    <div class="item-precio">S/.${itemTotal.toFixed(2)}</div>
+                </div>
+            `;
+        });
+    }
+
+    function actualizarPrecios() {
+        if (subtotalEl) subtotalEl.textContent = `S/.${subtotal.toFixed(2)}`;
+        if (envioEl) envioEl.textContent = `S/.${costoEnvio.toFixed(2)}`;
+        if (totalEl) totalEl.textContent = `S/.${(subtotal + costoEnvio).toFixed(2)}`;
+    }
+    actualizarPrecios();
+
+    function actualizarMapa(query) {
+        if (mapaIframe) {
+            mapaIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+        }
+    }
+
+    // Paso 1 -> Paso 2
+    if (formCorreo) {
+        formCorreo.addEventListener("submit", (e) => {
+            e.preventDefault();
+            localStorage.setItem("cliente_email", emailInput.value);
+
+            indPaso1.classList.remove("active");
+            indPaso2.classList.add("active");
+
+            vistaPaso1.classList.add("oculto");
+            vistaPaso2.classList.remove("oculto");
+
+            resumenDerecha.classList.add("oculto");
+            mapaDerecha.classList.remove("oculto");
+        });
+    }
+
+    // Toggle Envío / Retiro
+    if (btnDomicilio && btnRetiro) {
+        btnDomicilio.addEventListener("click", () => {
+            btnDomicilio.classList.add("active");
+            btnRetiro.classList.remove("active");
+            if (tituloPaso2) tituloPaso2.textContent = "Ingresa tu dirección";
+            if (bloqueDomicilio) bloqueDomicilio.classList.remove("oculto");
+            if (bloqueRetiro) bloqueRetiro.classList.add("oculto");
+            metodoEnvio = "domicilio";
+            costoEnvio = 5.00;
+            if (inputDireccion) inputDireccion.required = true;
+            actualizarPrecios();
+            actualizarMapa(inputDireccion ? (inputDireccion.value || "Lima, Peru") : "Lima, Peru");
+        });
+
+        btnRetiro.addEventListener("click", () => {
+            btnRetiro.classList.add("active");
+            btnDomicilio.classList.remove("active");
+            if (tituloPaso2) tituloPaso2.textContent = "Escoge una tienda";
+            if (bloqueDomicilio) bloqueDomicilio.classList.add("oculto");
+            if (bloqueRetiro) bloqueRetiro.classList.remove("oculto");
+            metodoEnvio = "retiro";
+            costoEnvio = 0.00;
+            if (inputDireccion) inputDireccion.required = false;
+            actualizarPrecios();
+            actualizarMapa(direccionTienda);
+        });
+    }
+
+    // Paso 2 -> Paso 3
+    if (formEnvio) {
+        formEnvio.addEventListener("submit", (e) => {
+            e.preventDefault();
+            indPaso2.classList.remove("active");
+            indPaso3.classList.add("active");
+
+            vistaPaso2.classList.add("oculto");
+            vistaPaso3.classList.remove("oculto");
+
+            mapaDerecha.classList.add("oculto");
+            resumenDerecha.classList.remove("oculto");
+            btnFinalizarPago.classList.remove("oculto");
+        });
+    }
+
+    // Finalizar compra
+    if (btnFinalizarPago) {
+        btnFinalizarPago.addEventListener("click", () => {
+            const metodoPagoSeleccionado = document.querySelector('input[name="metodo_pago"]:checked');
+            const metodoPago = metodoPagoSeleccionado ? metodoPagoSeleccionado.value : "Pago con tarjeta";
+            const direccionEntrega = (metodoEnvio === "domicilio") 
+                ? (inputDireccion && inputDireccion.value ? inputDireccion.value : "Dirección no especificada") 
+                : "Jr José Nicolás Rodrigo 101, Santiago de Surco";
+
+            const ordenFinal = {
+                numOrden: "DON-" + Math.floor(100000 + Math.random() * 900000),
+                fecha: new Date().toLocaleDateString('es-PE'),
+                email: emailInput ? emailInput.value : "cliente@ejemplo.com",
+                metodoEnvio: metodoEnvio === "domicilio" ? "Envío a Domicilio" : "Retiro en Tienda",
+                direccion: direccionEntrega,
+                metodoPago: metodoPago,
+                productos: carrito,
+                subtotal: subtotal,
+                costoEnvio: costoEnvio,
+                total: subtotal + costoEnvio
+            };
+
+            localStorage.setItem("ultima_orden", JSON.stringify(ordenFinal));
+            localStorage.removeItem("carrito");
+
+            window.location.href = "carritofinal.html";
+        });
+    }
+});
+</script>
+
+
+</body>
+<!-- FOOTER INFERIOR -->
+<footer class="footer-inferior">
+    <div class="creditos-equipo">
+        <img src="imagenes/Recurso 3.png" alt="Logo Donoso" class="logo-creditos">
+        <span>Kassandra Malpica, Natalia Escriba y Diego Ordaya</span>
+    </div>
+    
+    <div class="redes-sociales">
+        <a href="https://www.facebook.com/Donoso.pe/" class="social-icon" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/donoso.pe/" class="social-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@donoso.pe" class="social-icon" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
+    </div>
+</footer>
+

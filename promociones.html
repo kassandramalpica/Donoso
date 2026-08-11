@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Promociones - Donoso Burger</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="promoestilos.css">
+</head>
+<body>
+
+   <header class="cabecera">
+
+    <div class="logo">
+    <a href="index.html">
+        <img src="imagenes/logo donoso.jpg" alt="Logo Donoso"></a>
+    <h2></h2>
+</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+</div>
+
+    <nav class="menu">
+        <a href="menu.html">MENU</a>
+        <a href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contactos.html">CONTACTO</a>
+    </nav>
+
+    <div class="acciones">
+        <a href="#" class="btn-login">INICIAR SESIÓN</a>
+        <i class="fa-solid fa-cart-shopping"></i>
+    </div>
+</header>
+
+    <!-- CATEGORÍAS -->
+
+<section class="categorias-menu">
+
+    <button class="categoria active" data-categoria="ediciones">
+        EDICIONES LIMITADAS
+    </button>
+
+    <button class="categoria" data-categoria="combos">
+        COMBOS DONOSO
+    </button>
+</section>
+
+<div id="ediciones" class="contenido-categoria">
+
+    <!-- TODO EDICIONES LIMITADAS -->
+
+    <section class="menu-categoria">
+
+    <div class="contenedor-productos">
+
+        <!-- Tarjeta 1 -->
+        <div class="card-producto">
+
+            <div class="imagen-producto">
+                <img src="imagenes/edicion limitada 1.png" alt="Edición Limitada">
+
+                <button
+                    class="btn-agregar"
+                    type="button"
+                    onclick="agregarAlCarrito('La Black', 'imagenes/edicion limitada 1.png', '34.90', 'Dos Carnes, Pan Brioche teñido, Bacon, Queso Cheddar + Papas + Gaseosa 500 ml')">
+                    +
+                </button>
+            </div>
+
+            <div class="info-producto">
+                <h3>La Black</h3>
+                <p>Dos Carnes, Pan Brioche teñido, Bacon, Queso Cheedar + Papas + Gaseosa 500 ml</p>
+                <span class="precio">S/34.90</span>
+            </div>
+                
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="card-producto">
+
+            <div class="imagen-producto">
+                <img src="imagenes/ed limit 2.jpg.png" alt="Edición Limitada">
+
+                <button 
+                    class="btn-agregar"
+                    type="button"
+                    onclick="agregarAlCarrito('Edición SabrOso', 'imagenes/ed limit 2.jpg.png', '34.90', '6 Tequeños rellenos de Carne + Salsa Donoso + Salchipapa + Gaseosa 500ml')">
+                    +
+                </button>
+            </div>
+
+            <div class="info-producto">
+                <h3>Edición SabrOso</h3>
+                <p>6 Tequeños rellenos de Carne + Salsa Donoso + Salchipapa + Gaseosa 500ml</p>
+                <span class="precio">S/34.90</span>
+            </div>
+
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="card-producto">
+
+            <div class="imagen-producto">
+                <img src="imagenes/edit limit 3.png" alt="Edición Limitada">
+
+                <button 
+                    class="btn-agregar"
+                    type="button"
+                    onclick="agregarAlCarrito('Edición Acevichada', 'imagenes/edit limit 3.png', '24.90', '24 Alitas Acevichadas + 2 Gaseosas 500 ml')">
+                    +
+                </button>
+            </div>
+
+            <div class="info-producto">
+                <h3>Edición Acevichada</h3>
+                <p>24 Alitas Acevichadas + 2 Gaseosas 500 ml</p>
+                <span class="precio">S/24.90</span>
+            </div>
+
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="card-producto">
+
+            <div class="imagen-producto">
+                <img src="imagenes/edit limit 4.jpg" alt="Edición Limitada">
+
+                <button 
+                    class="btn-agregar"
+                    type="button"
+                    onclick="agregarAlCarrito('Edición Dúo', 'imagenes/edit limit 4.jpg', '29.90', '6 Alitas Acevichadas con 6 Alitas BBQ + 2 Gaseosas 500 ml')">
+                    +
+                </button>
+            </div>
+
+            <div class="info-producto">
+                <h3>Edición Dúo</h3>
+                <p>6 Alitas Acevichadas con 6 Alitas BBQ + 2 Gaseosas 500 ml</p>
+                <span class="precio">S/29.90</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<div id="combos" class="contenido-categoria oculto">
+
+    <!-- TODO COMBOS DONOSO -->
+    <section class="menu-categoria">
+        <h2 class="titulo-categoria">COMBOS INDIVIDUALES</h2>
+
+        <div class="contenedor-productos">
+
+            <!-- Tarjeta 1 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo notarial.png" alt="Hamburguesa">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Notarial', 'imagenes/combo notarial.png', '29.90', 'La Notarial + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Notarial</h3>
+                    <p>La Notarial + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/29.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo superoso.png" alt="Hamburguesa">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo SuperOso', 'imagenes/combo superoso.png', '36.90', 'SuperOso + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo SuperOso</h3>
+                    <p>SuperOso + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/36.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo ladonoso.png" alt="Hamburguesa">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Donoso', 'imagenes/combo ladonoso.png', '45.90', 'La Donoso + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Donoso</h3>
+                    <p>La Donoso + Papas + Gaseosa 500ml </p>
+                    <span class="precio">S/45.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/master smash.png" alt="Hamburguesa">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Master Smash', 'imagenes/master smash.png', '33.90', 'Master Smash + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Master Smash</h3>
+                    <p>Master Smash + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/33.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 5 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo royal.png" alt="Hamburguesa">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Smash Royal', 'imagenes/combo royal.png', '33.90', 'Smash Royal + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Smash Royal</h3>
+                    <p>Smash Royal + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/33.90</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMBOS ALITAS -->
+    <section class="menu-categoria">
+
+        <h2 class="titulo-categoria">COMBOS ALITAS</h2>
+
+        <div class="contenedor-productos">
+
+            <!-- Tarjeta 1 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo alitas.png" alt="Combo Alitas">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Wings BBQ', 'imagenes/combo alitas.png', '32.90', '6 Wings BBQ + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Wings BBQ</h3>
+                    <p>6 Wings BBQ + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/32.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/alitas maracucya.jpg" alt="Combo Alitas">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Wings Maracuyá', 'imagenes/alitas maracucya.jpg', '33.90', '6 Wings Maracuyá + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Wings Maracuyá</h3>
+                    <p>6 Wings Maracuyá + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/33.90</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMBOS PARA 2 -->
+    <section class="menu-categoria">
+
+        <h2 class="titulo-categoria">COMBOS PARA 2</h2>
+
+        <div class="contenedor-productos">
+
+            <!-- Tarjeta 1 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo para dos.png" alt="Combo Alitas">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Dúo Burger', 'imagenes/combo para dos.png', '32.90', '2 La Notarial + 2 Papas + 2 Gaseosas 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Dúo Burger</h3>
+                    <p>2 La Notarial + 2 Papas + 2 Gaseosas 500ml</p>
+                    <span class="precio">S/32.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo master smash.png" alt="Combo Alitas">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Dúo Smash', 'imagenes/combo master smash.png', '38.90', '2 Master Smash + 6 Tequeños + 2 Gaseosas')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Dúo Smash</h3>
+                    <p>2 Master Smash + 6 Tequeños + 2 Gaseosas</p>
+                    <span class="precio">S/38.90</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMBOS FAMILIAR -->
+    <section class="menu-categoria">
+
+        <h2 class="titulo-categoria">COMBOS FAMILIAR</h2>
+
+        <div class="contenedor-productos">
+
+            <!-- Tarjeta 1 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo family.png" alt="Combo Alitas">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Donoso Family', 'imagenes/combo family.png', '129.90', '2 SuperOso + 2 La Notarial + 12 Tequeños + 4 Gaseosas 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Donoso Family</h3>
+                    <p>2 SuperOso + 2 La Notarial + 12 Tequeños + 4 Gaseosas 500ml</p>
+                    <span class="precio">S/129.90</span>
+                </div>
+
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="card-producto">
+
+                <div class="imagen-producto">
+                    <img src="imagenes/combo familiar 2.png" alt="Combo Alitas">
+
+                    <button 
+                        class="btn-agregar"
+                        type="button"
+                        onclick="agregarAlCarrito('Combo Full Donoso', 'imagenes/combo familiar 2.png', '59.90', 'La Donoso + 6 Wings BBQ + 6 Tequeños + Papas + Gaseosa 500ml')">
+                        +
+                    </button>
+                </div>
+
+                <div class="info-producto">
+                    <h3>Combo Full Donoso</h3>
+                    <p>La Donoso + 6 Wings BBQ + 6 Tequeños + Papas + Gaseosa 500ml</p>
+                    <span class="precio">S/59.90</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-donoso">
+
+    <div class="footer-contenido">
+
+        <!-- Logo -->
+        <div class="footer-columna marca">
+            <img src="imagenes/LOGO Y GARRA.png" alt="Donoso" class="footer-logo">
+        </div>
+
+        <!-- Información -->
+        <div class="footer-columna enlaces">
+            <h3>Información</h3>
+            <ul>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="#">Nuestros Productos</a></li>
+                <li><a href="terminosycondiciones.html">Términos y Condiciones</a></li>
+            </ul>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="footer-columna redes">
+            <h3>Redes Sociales</h3>
+
+            <div class="iconos-redes">
+                <a href="https://www.instagram.com/donoso.pe/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/Donoso.pe/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@donoso.pe" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+
+            <a href="#" class="btn-reclamaciones">
+                <i class="fa-solid fa-book"></i>
+                Libro de Reclamaciones
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <div class="creditos-equipo">
+            <img src="imagenes/Recurso 3.png" alt="Logo Donoso" class="logo-creditos">
+            <span>Kassandra Malpica, Natalia Escriba y Diego Ordaya</span>
+        </div>
+    </div>
+
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+  // 1. Cambios de categoría (Ediciones Limitadas / Combos)
+  const categorias = document.querySelectorAll(".categoria");
+
+  categorias.forEach(categoria => {
+      categoria.addEventListener("click", () => {
+          categorias.forEach(btn => btn.classList.remove("active"));
+          categoria.classList.add("active");
+
+          document.querySelectorAll(".contenido-categoria").forEach(seccion => {
+              seccion.classList.add("oculto");
+          });
+
+          const id = categoria.dataset.categoria;
+          document.getElementById(id).classList.remove("oculto");
+      });
+  });
+
+  // 2. Menú hamburguesa (AQUÍ REEMPLAZAS ESTA PARTE)
+  const menu = document.querySelector(".menu");
+  const boton = document.querySelector(".menu-toggle");
+
+  boton.addEventListener("click", () => {
+      menu.classList.toggle("active");
+
+      // Cambia el icono de las 3 líneas por la "X" al abrir
+      const icono = boton.querySelector("i");
+      icono.classList.toggle("fa-bars");
+      icono.classList.toggle("fa-xmark");
+  });
+
+  // 3. Función Agregar al Carrito y Redirigir
+  function agregarAlCarrito(nombre, imagen, precio, descripcion) {
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      let precioLimpio = parseFloat(precio.replace("S/", "").trim());
+
+      let productoExistente = carrito.find(item => item.nombre === nombre);
+
+      if (productoExistente) {
+          productoExistente.cantidad += 1;
+      } else {
+          carrito.push({
+              nombre: nombre,
+              imagen: imagen,
+              precio: precioLimpio,
+              descripcion: descripcion,
+              cantidad: 1
+          });
+      }
+
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      window.location.href = "carrito.html";
+  }
+</script>
+
+</body>
+</html>

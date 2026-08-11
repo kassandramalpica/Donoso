@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="carritofinal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="cabecera">
+
+    <div class="logo">
+    <a href="index.html">
+        <img src="imagenes/logo donoso.jpg" alt="Logo Donoso"></a>
+    <h2></h2>
+</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <nav class="menu">
+        <a href="menu.html">MENU</a>
+        <a href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contactos.html">CONTACTO</a>
+    </nav>
+
+    <div class="acciones">
+        <a href="#" class="btn-login">INICIAR SESIÓN</a>
+        <i class="fa-solid fa-cart-shopping"></i>
+    </div>
+
+</header>
+<!-- COMPROBANTE DE COMPRA -->
+    <main class="wrapper">
+        <div class="tarjeta-confirmacion">
+            <div class="check-icono">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h1 class="titulo-exito">¡Gracias por tu compra!</h1>
+            <p class="sub-exito">Hemos recibido tu pedido correctamente.</p>
+
+            <!-- Datos de la orden -->
+            <div class="grid-info">
+                <div class="info-box">
+                    <h4>N° de Orden</h4>
+                    <p id="ord-num">-</p>
+                </div>
+                <div class="info-box">
+                    <h4>Fecha</h4>
+                    <p id="ord-fecha">-</p>
+                </div>
+                <div class="info-box">
+                    <h4>Método de Entrega</h4>
+                    <p id="ord-entrega">-</p>
+                </div>
+                <div class="info-box">
+                    <h4>Forma de Pago</h4>
+                    <p id="ord-pago">-</p>
+                </div>
+                <div class="info-box full-width">
+                    <h4>Dirección / Destino</h4>
+                    <p id="ord-direccion">-</p>
+                </div>
+            </div>
+
+            <!-- Productos comprados -->
+            <h3 class="titulo-seccion">Detalle de tus productos</h3>
+            <div class="productos-lista" id="ord-productos">
+                <!-- Se genera dinámicamente con JavaScript -->
+            </div>
+
+            <!-- Desglose de totales -->
+            <div class="resumen-totales">
+                <div class="fila-t">
+                    <span>Subtotal</span>
+                    <span id="ord-subtotal">S/.0.00</span>
+                </div>
+                <div class="fila-t">
+                    <span>Costo de Envío</span>
+                    <span id="ord-envio">S/.0.00</span>
+                </div>
+                <div class="fila-t total">
+                    <span>Total Pagado</span>
+                    <span id="ord-total">S/.0.00</span>
+                </div>
+            </div>
+
+            <a href="index.html" class="btn-volver">Volver al Inicio</a>
+        </div>
+    </main>
+
+    <!-- JS PARA CORTAR Y MOSTRAR LA ORDEN -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Leer la última orden guardada en el Carrito
+        const ordenData = JSON.parse(localStorage.getItem("ultima_orden"));
+
+        // Si no hay datos, redirige al inicio
+        if (!ordenData) {
+            window.location.href = "Donoso.html";
+            return;
+        }
+
+        // Cargar información general
+        document.getElementById("ord-num").textContent = ordenData.numOrden;
+        document.getElementById("ord-fecha").textContent = ordenData.fecha;
+        document.getElementById("ord-entrega").textContent = ordenData.metodoEnvio;
+        document.getElementById("ord-pago").textContent = ordenData.metodoPago;
+        document.getElementById("ord-direccion").textContent = ordenData.direccion;
+
+        // Cargar lista de productos
+        const contenedorProd = document.getElementById("ord-productos");
+        contenedorProd.innerHTML = "";
+
+        ordenData.productos.forEach(p => {
+            contenedorProd.innerHTML += `
+                <div class="prod-row">
+                    <div class="prod-info">
+                        <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://via.placeholder.com/50'">
+                        <div class="prod-detalles">
+                            <h5>${p.nombre}</h5>
+                            <span>Cant: ${p.cantidad}</span>
+                        </div>
+                    </div>
+                    <div class="prod-precio">S/.${(p.precio * p.cantidad).toFixed(2)}</div>
+                </div>
+            `;
+        });
+
+        // Cargar montos
+        document.getElementById("ord-subtotal").textContent = `S/.${ordenData.subtotal.toFixed(2)}`;
+        document.getElementById("ord-envio").textContent = `S/.${ordenData.costoEnvio.toFixed(2)}`;
+        document.getElementById("ord-total").textContent = `S/.${ordenData.total.toFixed(2)}`;
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+    const menu = document.querySelector(".menu");
+    const boton = document.querySelector(".menu-toggle");
+
+    if (boton && menu) {
+        boton.addEventListener("click", () => {
+            menu.classList.toggle("active");
+
+            // Cambia el ícono entre las 3 líneas y la X
+            const icono = boton.querySelector("i");
+            if (icono) {
+                icono.classList.toggle("fa-bars");
+                icono.classList.toggle("fa-xmark");
+            }
+        });
+    }
+});
+    </script>
+</body>
+</html>
+<!-- FOOTER INFERIOR -->
+<footer class="footer-inferior">
+    <div class="creditos-equipo">
+        <img src="imagenes/Recurso 3.png" alt="Logo Donoso" class="logo-creditos">
+        <span>Kassandra Malpica, Natalia Escriba y Diego Ordaya</span>
+    </div>
+    
+    <div class="redes-sociales">
+        <a href="https://www.facebook.com/Donoso.pe/" class="social-icon" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/donoso.pe/" class="social-icon" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@donoso.pe" class="social-icon" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
+    </div>
+</footer>

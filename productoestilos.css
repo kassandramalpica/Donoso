@@ -1,0 +1,472 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ===================================================
+   CABECERA
+   =================================================== */
+.cabecera{
+    width: 100%;
+    height: 90px;
+    background: #000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* MENU ESCRITORIO */
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 45px;
+
+    flex: 1;
+    justify-content: center;
+}
+
+.menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    position:relative;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:#E5A307;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:0;
+    height:3px;
+    background:#E5A307;
+    transition:.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* ACCIONES */
+.acciones{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:25px;
+}
+
+.btn-login{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+}
+
+.btn-login:hover{
+    color:#E5A307;
+}
+
+.btn-login::after{
+    display:none;
+}
+
+.acciones i{
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.acciones i:hover{
+    color:#E5A307;
+}
+
+.menu-toggle {
+    display: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ===================================================
+   CONTENEDOR PRINCIPAL Y PRODUCTO
+   =================================================== */
+.contenedor-producto{
+    max-width:1400px;
+    margin:140px auto 120px;
+    padding:0 80px 40px;
+
+    display:grid;
+    grid-template-columns:420px 1fr;
+    gap:70px;
+
+    align-items:start;
+}
+
+.producto-info{
+    position:sticky;
+    top:120px;
+    align-self:flex-start;
+    height:max-content;
+}
+
+.producto-info h1{
+    font-size:30px;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.producto-info img{
+    width:100%;
+    max-width:350px;
+    display:block;
+    margin-bottom:30px;
+}
+
+.producto-info h2{
+    font-size:22px;
+    color:#E5A307;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.producto-info p{
+    font-size:16px;
+    color:#555;
+    line-height:1.7;
+    max-width:620px;
+}
+
+.personalizar{
+    background:#fff;
+    border:2px solid #E5A307;
+    border-radius:18px;
+    padding:28px;
+}
+
+.personalizar h2{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.subtitulo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:#000000;
+    margin-bottom:12px;
+}
+
+.obligatorio{
+    border:1px solid #E5A307;
+    border-radius:999px;
+    padding:4px 10px;
+    font-size:11px;
+    font-weight:700;
+    color:#E5A307;
+}
+
+.grupo{
+    margin-bottom:26px;
+}
+
+.grupo-titulo{
+    background:#FFF7E3;
+    border:1px solid #E5A307;
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:6px;
+    color: #E5A307;
+}
+
+.opcion{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:18px 6px;
+    border-bottom:1px solid #E5A307;
+    font-size:16px;
+    color:#2d2d2d;
+    cursor:pointer;
+}
+
+.derecha-opcion{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:14px;
+    min-width:140px;
+}
+
+.extra{
+    font-size:14px;
+    font-weight:600;
+    color:#E5A307;
+}
+
+/* INPUTS */
+input[type="radio"],
+input[type="checkbox"]{
+    -webkit-appearance:none;
+    appearance:none;
+    width:22px;
+    height:22px;
+    border:2px solid #E5A307;
+    background:#fff;
+    cursor:pointer;
+    outline:none;
+    box-shadow:none;
+    flex-shrink:0;
+    transition:.2s ease;
+}
+
+input[type="radio"]{ border-radius:50%; }
+input[type="radio"]:checked{ background:#E5A307; border-color:#E5A307; }
+input[type="checkbox"]{ border-radius:6px; }
+input[type="checkbox"]:checked{ background:#E5A307; border-color:#E5A307; }
+
+/* ===================================================
+   BARRA INFERIOR FIJA
+   =================================================== */
+.barra-inferior{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    width:100%;
+    background:#fff;
+    border-top:1px solid #dddddd;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+
+    padding:16px 36px;
+    z-index:99999;
+}
+
+.cantidad{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    background:#ffffff;
+    border:1px solid #E5A307;
+    border-radius:14px;
+
+    padding:10px 14px;
+    min-width:130px;
+    justify-content:center;
+    flex-shrink: 0;
+}
+
+.cantidad button{
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:10px;
+    background:#E5A307;
+    color:#ffffff;
+    font-size:22px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.cantidad span{
+    font-size:18px;
+    font-weight:700;
+    min-width:18px;
+    text-align:center;
+}
+
+.btn-agregar{
+    flex:1;
+    height:55px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#000000;
+    color:#fff;
+
+    font-size:18px;
+    font-weight:800;
+
+    cursor:pointer;
+    transition:background .3s ease;
+}
+
+.btn-agregar:hover{
+    background:#E5A307;
+}
+
+/* ===================================================
+   RESPONSIVE (MEDIA QUERIES)
+   =================================================== */
+
+/* TABLETS (Máx 1100px) */
+@media screen and (max-width: 1100px) {
+    .contenedor-producto {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 0 40px 40px;
+        margin-top: 120px;
+    }
+
+    .producto-info {
+        position: relative;
+        top: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .producto-info img {
+        max-width: 280px;
+        margin: 0 auto 20px;
+    }
+
+    .producto-info p {
+        max-width: 100%;
+    }
+}
+
+/* MÓVILES (Máx 768px) */
+@media screen and (max-width: 768px) {
+
+    /* CABECERA */
+    .cabecera {
+        padding: 0 15px;
+        height: 75px;
+    }
+
+    .menu-toggle {
+        display: block !important;
+        order: 1;
+        font-size: 20px;
+        color: #fff;
+    }
+
+    .logo {
+        order: 2;
+        margin-right: auto;
+        margin-left: 15px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    /* MENÚ DESPLEGABLE MÓVIL */
+    .menu {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: rgba(0, 0, 0, 0.96);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 40px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        z-index: 998;
+        pointer-events: none; /* No intercepta clics mientras está cerrado */
+    }
+
+    .menu.active {
+        left: 0;
+        pointer-events: auto; /* Permite clics al abrirse */
+    }
+
+    .acciones {
+        order: 3;
+        gap: 15px;
+    }
+
+    .acciones .btn-login {
+        font-size: 12px;
+    }
+
+    /* CONTENEDOR MÓVIL */
+    .contenedor-producto {
+        padding: 0 16px 140px !important; /* Espacio extra para no tapar el contenido */
+        margin-top: 90px;
+        gap: 20px;
+    }
+
+    .producto-info h1 { font-size: 22px; }
+    .producto-info img { max-width: 200px; }
+    .producto-info h2 { font-size: 20px; }
+    .producto-info p { font-size: 14px; }
+
+    .personalizar { padding: 15px; }
+    .grupo-titulo { font-size: 15px; }
+
+    /* AJUSTE DE LA BARRA FIJA EN MÓVIL */
+    .barra-inferior {
+        padding: 12px 15px !important;
+        gap: 12px !important;
+    }
+
+    .cantidad {
+        min-width: 105px !important;
+        padding: 6px 8px !important;
+        gap: 8px !important;
+    }
+
+    .cantidad button {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 18px !important;
+    }
+
+    .cantidad span {
+        font-size: 15px !important;
+    }
+
+    .btn-agregar {
+        height: 48px !important;
+        font-size: 15px !important;
+    }
+}

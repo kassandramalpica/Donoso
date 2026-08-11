@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donoso</title>
+    <link rel="stylesheet" href="estilo01.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header class="cabecera">
+        <div class="logo">
+            <a href="index.html">
+                <img src="imagenes/logo donoso.jpg" alt="Logo Donoso">
+            </a>
+        </div>
+
+        <!-- Botón Hamburguesa -->
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <nav class="menu" id="menu-navegacion">
+            <a href="menu.html">MENU</a>
+            <a href="promociones.html">PROMOCIONES</a>
+            <a href="nosotros.html">NOSOTROS</a>
+            <a href="contactos.html">CONTACTO</a>
+        </nav>
+
+        <div class="acciones">
+            <a href="#" class="btn-login">INICIAR SESIÓN</a>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+    </header>
+
+    <!-- VIDEO BANNER -->
+    <div class="video-container">
+        <video autoplay muted loop playsinline class="video-banner">
+            <source src="imagenes/video carrusel.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+    </div>
+
+    <!-- PROMOCIONES DESTACADAS -->
+    <section class="promociones-destacadas">
+        <h2>PROMOCIONES DESTACADAS</h2>
+
+        <div class="productos">
+            <!-- PRODUCTO 1 -->
+            <div class="producto-card">
+                <div class="descuento">-20%</div>
+                <div class="imagen-producto">
+                    <img src="imagenes/combo duo.png" alt="Combo Donoso">
+                    <button type="button" class="btn-agregar" onclick="agregarYRedirigir('Combo Donoso', 'imagenes/combo duo.png', 42.00, 'Smash Royal + Papas fritas y Gaseosa 500 ml')">
+                        <span>+</span>
+                    </button>
+                </div>
+                <h3>Combo Donoso</h3>
+                <p>Smash Royal + Papas fritas y Gaseosa 500 ml</p>
+                <div class="precios">
+                    <span class="precio">S/ 42.00</span>
+                    <span class="precio-antiguo">S/ 46.50</span>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 2 -->
+            <div class="producto-card">
+                <div class="descuento">-20%</div>
+                <div class="imagen-producto">
+                    <img src="imagenes/combo donoso.png" alt="Combo SuperOso">
+                    <button type="button" class="btn-agregar" onclick="agregarYRedirigir('Combo SuperOso', 'imagenes/combo donoso.png', 28.50, 'SuperOso + Papas fritas y Gaseosa 500 ml')">
+                        <span>+</span>
+                    </button>
+                </div>
+                <h3>Combo SuperOso</h3>
+                <p>SuperOso + Papas fritas y Gaseosa 500 ml</p>
+                <div class="precios">
+                    <span class="precio">S/ 28.50</span>
+                    <span class="precio-antiguo">S/ 30.00</span>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 3 -->
+            <div class="producto-card">
+                <div class="imagen-producto">
+                    <img src="imagenes/bajada donoso.png" alt="Combo Smash">
+                    <button type="button" class="btn-agregar" onclick="agregarYRedirigir('Combo Smash', 'imagenes/bajada donoso.png', 26.20, 'Master Smash + Caja de papas y Gaseosa 500 ml')">
+                        <span>+</span>
+                    </button>
+                </div>
+                <h3>Combo Smash</h3>
+                <p>Master Smash + Caja de papas y Gaseosa 500 ml</p>
+                <div class="precios">
+                    <span class="precio">S/ 26.20</span>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 4 -->
+            <div class="producto-card">
+                <div class="imagen-producto">
+                    <img src="imagenes/combo alitas.png" alt="Combo Alitas">
+                    <button type="button" class="btn-agregar" onclick="agregarYRedirigir('Combo Alitas', 'imagenes/combo alitas.png', 33.90, '6 Wings BBQ + Papas + Gaseosa 500 ml')">
+                        <span>+</span>
+                    </button>
+                </div>
+                <h3>Combo Alitas</h3>
+                <p>6 Wings BBQ + Papas + Gaseosa 500 ml</p>
+                <div class="precios">
+                    <span class="precio">S/ 33.90</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS PRINCIPALES -->
+    <section class="categorias-seccion">
+        <h2>CATEGORÍAS PRINCIPALES</h2>
+        
+        <div class="categorias-contenedor-global">
+            <button class="flecha flecha-izq" id="btn-izq">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <div class="categorias-slider" id="cat-slider">
+                <div class="categoria-item">
+                    <div class="categoria-imagen-wrapper">
+                        <img src="imagenes/haburguesaprincipal.png" alt="Hamburguesas">
+                    </div>
+                    <h3>BURGUERS</h3>
+                </div>
+                
+                <div class="categoria-item">
+                    <div class="categoria-imagen-wrapper">
+                        <img src="imagenes/salchipapa clasica.jpg" alt="Papas Fritas">
+                    </div>
+                    <h3>SALCHIPAPAS</h3>
+                </div>
+                
+                <div class="categoria-item">
+                    <div class="categoria-imagen-wrapper">
+                        <img src="imagenes/bebidas.png" alt="Bebidas">
+                    </div>
+                    <h3>BEBIDAS</h3>
+                </div>
+                
+                <div class="categoria-item">
+                    <div class="categoria-imagen-wrapper">
+                        <img src="imagenes/bbq.jpg.png" alt="Combos">
+                    </div>
+                    <h3>ALITAS</h3>
+                </div>
+                
+                <div class="categoria-item">
+                    <div class="categoria-imagen-wrapper">
+                        <img src="imagenes/tequenos.png" alt="Postres">
+                    </div>
+                    <h3>TEQUEÑOS</h3>
+                </div>
+            </div>
+            
+            <button class="flecha flecha-der" id="btn-der">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="productos-destacados-seccion">
+        <h2>PRODUCTOS DESTACADOS</h2>
+        
+        <div class="productos-destacados-grid">
+            <div class="card-destacada">
+                <h3>A LO POBRE<br>DONOSO</h3>
+                <img src="imagenes/12h.png" alt="A lo Pobre Donoso">
+                <button type="button" class="btn-pedir" onclick="agregarYRedirigir('A Lo Pobre Donoso', 'imagenes/12h.png', 25.00, 'Hamburguesa A Lo Pobre Especial')">
+                    PEDIR AHORA
+                </button>
+            </div>
+
+            <div class="card-destacada">
+                <h3>SALCHIPAPA<br>DONOSO</h3>
+                <img src="imagenes/salchi donoso.jpg" alt="Salchipapa Donoso">
+                <button type="button" class="btn-pedir" onclick="agregarYRedirigir('Salchipapa Donoso', 'imagenes/salchi donoso.jpg', 22.00, 'Salchipapa Donoso Especial')">
+                    PEDIR AHORA
+                </button>
+            </div>
+
+            <div class="card-destacada">
+                <h3>TEQUEÑOS<br>DONOSO</h3>
+                <img src="imagenes/tequenos con palta.png" alt="Tequeños Donoso">
+                <button type="button" class="btn-pedir" onclick="agregarYRedirigir('Tequeños Donoso', 'imagenes/tequenos con palta.png', 18.00, 'Tequeños acompañados con palta')">
+                    PEDIR AHORA
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-donoso">
+        <div class="footer-contenido">
+            <div class="footer-columna marca">
+                <img src="imagenes/LOGO Y GARRA.png" alt="Donoso" class="footer-logo">
+            </div>
+
+            <div class="footer-columna enlaces">
+                <h3>Información</h3>
+                <ul>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="#">Nuestros Productos</a></li>
+                    <li><a href="terminosycondiciones.html">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-columna redes">
+                <h3>Redes Sociales</h3>
+                <div class="iconos-redes">
+                    <a href="https://www.instagram.com/donoso.pe/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/Donoso.pe/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@donoso.pe" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                </div>
+
+                <a href="#" class="btn-reclamaciones">
+                    <i class="fa-solid fa-book"></i>
+                    Libro de Reclamaciones
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="creditos-equipo">
+                <img src="imagenes/Recurso 3.png" alt="Logo Donoso" class="logo-creditos">
+                <span>Kassandra Malpica, Natalia Escriba y Diego Ordaya</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS JS -->
+    <script>
+        // Toggle Menú Hamburguesa
+        const menuToggle = document.getElementById("menu-toggle");
+        const menuNavegacion = id = document.getElementById("menu-navegacion");
+
+        menuToggle.addEventListener("click", () => {
+            menuNavegacion.classList.toggle("active");
+            // Alternar ícono de barras a 'X'
+            const icono = menuToggle.querySelector("i");
+            icono.classList.toggle("fa-bars");
+            icono.classList.toggle("fa-xmark");
+        });
+
+        // Controles Slider Categorías
+        const slider = document.getElementById('cat-slider');
+        const btnIzq = document.getElementById('btn-izq');
+        const btnDer = document.getElementById('btn-der');
+
+        btnDer.addEventListener('click', () => {
+            const itemWidth = slider.querySelector('.categoria-item').clientWidth;
+            slider.scrollLeft += (itemWidth + 20);
+        });
+
+        btnIzq.addEventListener('click', () => {
+            const itemWidth = slider.querySelector('.categoria-item').clientWidth;
+            slider.scrollLeft -= (itemWidth + 20);
+        });
+
+        // Redirección Categorías
+        const categorias = document.querySelectorAll(".categoria-item");
+        const rutas = ["burgers", "salchipapas", "bebidas", "alitas", "tequenos"];
+        categorias.forEach((cat, index) => {
+            cat.addEventListener("click", () => {
+                window.location.href = `menu.html#${rutas[index]}`;
+            });
+        });
+
+        // Función Carrito
+        function agregarYRedirigir(nombre, imagen, precio, descripcion) {
+            const nuevoProducto = {
+                nombre: nombre,
+                imagen: imagen,
+                precio: parseFloat(precio),
+                descripcion: descripcion,
+                cantidad: 1
+            };
+            localStorage.setItem("carrito", JSON.stringify([nuevoProducto]));
+            window.location.href = "carrito.html";
+        }
+    </script>
+</body>
+</html>

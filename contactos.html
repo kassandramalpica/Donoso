@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="contactosestilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="cabecera">
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="imagenes/logo donoso.jpg" alt="Logo Donoso">
+            </a>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <nav class="menu">
+            <a href="menu.html">MENU</a>
+            <a href="promociones.html">PROMOCIONES</a>
+            <a href="nosotros.html">NOSOTROS</a>
+            <a href="contactos.html">CONTACTO</a>
+        </nav>
+
+        <div class="acciones">
+            <a href="#" class="btn-login">INICIAR SESIÓN</a>
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+
+    </header>
+
+    <!-- ================= CONTACTO ================= -->
+
+    <section class="contacto">
+
+        <!-- IZQUIERDA -->
+        <div class="contacto-info">
+
+            <!-- TARJETAS -->
+
+            <div class="cards-contacto">
+
+                <!-- WhatsApp -->
+                <div class="card-info">
+
+                    <div class="icono">
+                        <img src="imagenes/Icono whatsapp.png" alt="WhatsApp">
+                    </div>
+
+                    <h3>WhatsApp</h3>
+
+                    <a href="https://wa.me/51963047645?text=Hola,%20quiero%20hacer%20un%20pedido"
+                        target="_blank">
+
+                        +51 963 047 645
+
+                    </a>
+
+                </div>
+
+                <!-- Correo -->
+
+                <div class="card-info">
+
+                    <div class="icono">
+                        <img src="imagenes/Icono correo.png" alt="Correo">
+                    </div>
+
+                    <h3>Correo</h3>
+
+                    <p>Donoso@gmail.pe</p>
+
+                </div>
+
+                <!-- Ubicación -->
+
+                <div class="card-info">
+
+                    <div class="icono">
+                        <img src="imagenes/Icono GPS.png" alt="Ubicación">
+                    </div>
+
+                    <h3>Ubicación</h3>
+
+                    <p>
+
+                        Jr. José Nicolás Rodrigo 101 <br>
+                        Santiago de Surco 15054
+
+                    </p>
+
+                </div>
+
+                <!-- Teléfono -->
+
+                <div class="card-info">
+
+                    <div class="icono">
+                        <img src="imagenes/Icono telefono.png" alt="Teléfono">
+                    </div>
+
+                    <h3>Teléfono</h3>
+
+                    <p>940-340-988</p>
+
+                </div>
+
+            </div>
+
+            <!-- MAPA -->
+
+            <div class="mapa">
+
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.7135061699743!2d-76.9734914!3d-12.1317524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105b8104523fa5d%3A0xc6cb1dcbfb9e4a3b!2sJr.%20Jos%C3%A9%20Nicol%C3%A1s%20Rodrigo%20101%2C%20Santiago%20de%20Surco%2015054!5e0!3m2!1ses!2spe!4v1715000000000!5m2!1ses!2spe"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <!-- DERECHA -->
+
+        <div class="formulario">
+
+            <h2>CONTÁCTANOS</h2>
+
+            <form>
+
+                <div class="campo">
+
+                    <label>Nombre</label>
+
+                    <input type="text" placeholder="Escribe aquí" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Apellido</label>
+
+                    <input type="text" placeholder="Escribe aquí" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Correo</label>
+
+                    <input type="email" placeholder="Escribe aquí" required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Número de celular</label>
+
+                    <input type="tel" placeholder="Escribe aquí">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Dirección</label>
+
+                    <input type="text" placeholder="Escribe aquí">
+
+                </div>
+
+                <div class="campo">
+
+                    <label>Asunto</label>
+
+                    <div class="select">
+
+                        <select required>
+
+                            <option value="" selected disabled>
+                                Seleccione un asunto
+                            </option>
+
+                            <option>Tengo problemas con mi producto</option>
+
+                            <option>Quiero devolver mi producto</option>
+
+                            <option>Mi producto no llegó</option>
+
+                            <option>Consultar promociones</option>
+
+                            <option>Pedido personalizado</option>
+
+                            <option>Otros</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <textarea
+                        placeholder="Mensaje"
+                        rows="6"
+                        required></textarea>
+
+                </div>
+
+                <button
+                    class="btn-enviar"
+                    type="submit">
+
+                    ENVIAR
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</body>
+
+<!-- ==================== FOOTER (APARTADO AMARILLO) ==================== -->
+<footer class="footer-donoso">
+
+    <div class="footer-contenido">
+
+        <!-- Logo -->
+        <div class="footer-columna marca">
+            <img src="imagenes/LOGO Y GARRA.png" alt="Donoso" class="footer-logo">
+        </div>
+
+        <!-- Información -->
+        <div class="footer-columna enlaces">
+            <h3>Información</h3>
+            <ul>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="#">Nuestros Productos</a></li>
+                <li><a href="terminosycondiciones.html">Términos y Condiciones</a></li>
+            </ul>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="footer-columna redes">
+            <h3>Redes Sociales</h3>
+
+            <div class="iconos-redes">
+                <a href="https://www.instagram.com/donoso.pe/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/Donoso.pe/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@donoso.pe" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+
+            <a href="#" class="btn-reclamaciones">
+                <i class="fa-solid fa-book"></i>
+                Libro de Reclamaciones
+            </a>
+        </div>
+
+    </div>
+
+     <!-- NUEVA BARRA INFERIOR CON LOGO Y NOMBRES -->
+    <div class="footer-bottom">
+        <div class="creditos-equipo">
+            <img src="imagenes/Recurso 3.png" alt="Logo Donoso" class="logo-creditos">
+            <span>Kassandra Malpica, Natalia Escriba y Diego Ordaya</span>
+        </div>
+    </div>
+
+</footer>
+<!-- 1. El Script de JavaScript va aquí abajo -->
+<script>
+    const menu = document.querySelector(".menu");
+    const boton = document.querySelector(".menu-toggle");
+
+    boton.addEventListener("click", () => {
+        menu.classList.toggle("active");
+
+        // Alterna entre el icono de las 3 líneas y la "X"
+        const icono = boton.querySelector("i");
+        icono.classList.toggle("fa-bars");
+        icono.classList.toggle("fa-xmark");
+    });
+</script>
+
+<body>
+<header>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="menuestilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+    <header class="cabecera">
+
+    <div class="logo">
+    <a href="index.html">
+        <img src="imagenes/logo donoso.jpg" alt="Logo Donoso"></a>
+    <h2></h2>
+</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+        <i class="fa-solid fa-bars"></i>
+</div>
+
+    <nav class="menu">
+        <a href="menu.html">MENU</a>
+        <a href="promociones.html">PROMOCIONES</a>
+        <a href="nosotros.html">NOSOTROS</a>
+        <a href="contactos.html">CONTACTO</a>
+    </nav>
+
+    <div class="acciones">
+        <a href="#" class="btn-login">INICIAR SESIÓN</a>
+        <i class="fa-solid fa-cart-shopping"></i>
+    </div>
+</nav>
+
+</header>
+<section class="categorias-menu">
+
+    <button class="categoria active" data-categoria="burgers">
+        <img src="imagenes/icono hamburguesa.png" alt="Burgers" class="icono-categoria">
+        <span>BURGERS</span>
+    </button>
+
+    <button class="categoria" data-categoria="salchipapas">
+        <img src="imagenes/papas icono.png" alt="Salchipapas" class="icono-categoria">
+        <span>SALCHIPAPAS</span>
+    </button>
+
+    <button class="categoria" data-categoria="alitas">
+        <img src="imagenes/alita.png" alt="Alitas" class="icono-categoria">
+        <span>ALITAS</span>
+    </button>
+
+    <button class="categoria" data-categoria="tequenos">
+        <img src="imagenes/icontequenos.png" alt="Tequeños" class="icono-categoria">
+        <span>TEQUEÑOS</span>
+    </button>
+
+    <button class="categoria" data-categoria="bebidas">
+        <img src="imagenes/iconbebida.png" alt="Bebidas" class="icono-categoria">
+        <span>BEBIDAS</span>
+    </button>
+
+</section>
+
+</section>
+
+<!-- ================== BURGERS ================== -->
+
+<section id="burgers" class="categoria-contenido active">
+
+    <div class="contenedor-productos">
+
+      <!-- 1 -->
+<div class="card">
+
+    <div class="img-container">
+
+        <img src="imagenes/super oso.png" alt="Hamburguesa">
+
+        <div class="overlay">
+            <button class="plus-btn"
+                type="button"
+                onclick="abrirproducto(
+                    'SuperOso',
+                    'imagenes/super oso.png',
+                    '19.90',
+                    'Dos Carnes, Pan Brioche, Lechuga, Tomate, Queso Cheddar y Bacon'
+                )">
+                +
+            </button>
+        </div>
+
+    </div>
+
+    <h3>SuperOso</h3>
+
+    <p>Dos Carnes, Pan Brioche, Lechuga, Tomate, Queso Cheddar y Bacon</p>
+
+    <h4>S/19.90</h4>
+
+</div>
+
+<!-- 2 -->
+<div class="card">
+    <div class="img-container">
+        <img src="imagenes/la notarial.png" alt="Hamburguesa">
+
+        <div class="overlay">
+            <button class="plus-btn"
+                type="button"
+                onclick="abrirproducto(
+                    'La Notarial',
+                    'imagenes/la notarial.png',
+                    '25.90',
+                    'Dos Carnes, Lechuga, Tomate, Bacon, Queso Cheedar y Onion Rings'
+                )">
+                +
+            </button>
+        </div>
+    </div>
+
+    <h3>La Notarial</h3>
+    <p>Dos Carnes, Lechuga, Tomate, Bacon, Queso Cheedar y Onion Rings</p>
+    <h4>S/25.90</h4>
+</div>
+<!-- 3 -->
+<div class="card">
+    <div class="img-container">
+        <img src="imagenes/la donoso.png" alt="Hamburguesa">
+
+        <div class="overlay">
+            <button class="plus-btn"
+                type="button"
+                onclick="abrirproducto(
+                    'La Donoso',
+                    'imagenes/la donoso.png',
+                    '34.90',
+                    'Dos Carnes, Bacon, Queso Cheedar, Mozzarella y Salsa BBQ'
+                )">
+                +
+            </button>
+        </div>
+    </div>
+
+    <h3>La Donoso</h3>
+    <p>Dos Carnes, Bacon, Queso Cheedar, Mozzarella y Salsa BBQ</p>
+    <h4>S/34.90</h4>
+</div>
+<!-- 4 -->
+<div class="card">
+    <div class="img-container">
+        <img src="imagenes/la peruana.png" alt="Hamburguesa">
+
+        <div class="overlay">
+            <button class="plus-btn"
+                type="button"
+                onclick="abrirproducto(
+                    'La Peruana',
+                    'imagenes/la peruana.png',
+                    '19.90',
+                    'Tres Carnes, Queso Cheedar, Ají Criollo y Salsa Golf'
+                )">
+                +
+            </button>
+        </div>
+    </div>
+
+    <h3>La Peruana</h3>
+    <p>Tres Carnes, Queso Cheedar, Ají Criollo y Salsa Golf</p>
+    <h4>S/19.90</h4>
+</div>
+
+    <!-- 5 -->
+<div class="card">
+    <div class="img-container">
+        <img src="imagenes/a lo pobre.png" alt="Hamburguesa">
+
+        <div class="overlay">
+            <button class="plus-btn"
+                type="button"
+                onclick="abrirproducto(
+                    'A lo Pobre Donoso',
+                    'imagenes/a lo pobre.png',
+                    '24.90',
+                    'Dos Carnes, Plátano Frito, Huevo y Queso Cheedar'
+                )">
+                +
+            </button>
+        </div>
+    </div>
+
+    <h3>A lo Pobre Donoso</h3>
+    <p>Dos Carnes, Plátano Frito, Huevo y Queso Cheedar</p>
+    <h4>S/24.90</h4>
+</div>
+
+        <!-- 6 -->
+        <div class="card">
+            <div class="img-container">
+                <img src="imagenes/triple bacon.png" alt="Hamburguesa">
+                <div class="overlay">
+                    <span class="plus-btn">+</span>
+                </div>
+            </div>
+
+            <h3>La Triple Bacon</h3>
+            <p>Dos Carnes, Queso Cheedar y Extra Bacon</p>
+            <h4>S/24.90</h4>
+        </div>
+
+    </div>
+    <!-- ================== SMASH BURGERS ================== -->
+
+<section class="smash-section">
+
+    <h2 class="titulo-categoria">SMASH BURGERS</h2>
+
+    <div class="contenedor-productos">
+
+        <!-- 1 -->
+        <div class="card">
+            <div class="img-container">
+                <img src="imagenes/smash.png" alt="Hamburguesa">
+                <div class="overlay">
+                     <span class="plus-btn">+</span>
+                </div>
+            </div>
+
+            <h3>Master Smash</h3>
+            <p>Dos Smash, Pepinillo, Queso Cheedar y Salsa Donoso</p>
+            <h4>S/28.90</h4>
+        </div>
+
+        <!-- 2 -->
+        <div class="card">
+            <div class="img-container">
+                <img src="imagenes/royal.png" alt="Hamburguesa">
+                <div class="overlay">
+                    <span class="plus-btn">+</span>
+                </div>
+            </div>
+
+            <h3>Smash Royal</h3>
+            <p>Dos Smash, Huevo y Queso Cheedar</p>
+            <h4>S/29.90</h4>
+        </div>
+
+        <!-- 3 -->
+        <div class="card">
+            <div class="img-container">
+                <img src="imagenes/domma 2.png" alt="Hamburguesa">
+                <div class="overlay">
+                  <span class="plus-btn">+</span>
+                </div>
+            </div>
+
+            <h3>Domma Burger</h3>
+            <p>Dos Smash, Queso Cheedar y Bacon Sauce 
+            </p>
+            <h4>S/29.90</h4>
+        </div>
+
+        <!-- 4 -->
+        <div class="card">
+            <div class="img-container">
+                <img src="imagenes/smash stack.png" alt="Hamburguesa">
+                <div class="overlay">
+                    <span class="plus-btn">+</span>
+                </div>
+            </div>
+
+            <h3>Stack Smash</h3>
+            <p>Dos Smash, Queso Cheedar y Onion Rings</p>
+            <h4>S/28.90</h4>
+        </div>
+
+    </div>
+
+</section>
+</section>
+
+
+<!-- ================== SALCHIPAPAS ================== -->
+<section id="salchipapas" class="categoria-contenido">
+  <div class="contenedor-productos">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/salchipapa clasica.jpg" alt="Salchipapa Clásica">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Salchipapa Clásica', 'imagenes/salchipapa clasica.jpg', '18.90', 'Papas fritas, Salchicha y cremas.')">+</button>
+        </div>
+      </div>
+      <h3>Salchipapa Clásica</h3>
+      <p>Papas fritas, Salchicha y cremas.</p>
+      <h4>S/18.90</h4>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/salchi royal.jpg" alt="Salchi Royal">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Salchi Royal', 'imagenes/salchi royal.jpg', '22.90', 'Papas fritas, Salchicha, Queso Cheddar y Bacon.')">+</button>
+        </div>
+      </div>
+      <h3>Salchi Royal</h3>
+      <p>Papas fritas, Salchicha, Queso Cheddar y Bacon.</p>
+      <h4>S/22.90</h4>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/salchi bbq.jpg" alt="Salchi BBQ">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Salchi BBQ', 'imagenes/salchi bbq.jpg', '23.90', 'Papas fritas, Salchicha, Salsa BBQ y Queso Cheddar.')">+</button>
+        </div>
+      </div>
+      <h3>Salchi BBQ</h3>
+      <p>Papas fritas, Salchicha, Salsa BBQ y Queso Cheddar.</p>
+      <h4>S/23.90</h4>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/chori papa.jpg" alt="Chori Papa">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Chori Papa', 'imagenes/chori papa.jpg', '25.90', 'Papas fritas, Chorizo ahumado Donoso y cremas.')">+</button>
+        </div>
+      </div>
+      <h3>Chori Papa</h3>
+      <p>Papas fritas, Chorizo ahumado Donoso y cremas.</p>
+      <h4>S/25.90</h4>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/salchi donoso.jpg" alt="Salchi Donoso">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Salchi Donoso', 'imagenes/salchi donoso.jpg', '24.90', 'Papas fritas, Salchicha y Extra Queso Cheddar.')">+</button>
+        </div>
+      </div>
+      <h3>Salchi Donoso</h3>
+      <p>Papas fritas, Salchicha y Extra Queso Cheddar.</p>
+      <h4>S/24.90</h4>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/mega salchi.jpg" alt="Mega Salchi">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Mega Salchi', 'imagenes/mega salchi.jpg', '29.90', 'Papas fritas, Huevo frito, Carne Donoso y Salsas especiales.')">+</button>
+        </div>
+      </div>
+      <h3>Mega Salchi</h3>
+      <p>Papas fritas, Huevo frito, Carne Donoso y Salsas especiales.</p>
+      <h4>S/29.90</h4>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================== ALITAS ================== -->
+<section id="alitas" class="categoria-contenido">
+  <div class="contenedor-productos">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/bbq.jpg.png" alt="Alitas BBQ">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Alitas BBQ', 'imagenes/bbq.jpg.png', '24.90', '12 alitas bañadas en salsa BBQ.')">+</button>
+        </div>
+      </div>
+      <h3>BBQ</h3>
+      <p>12 alitas bañadas en salsa BBQ.</p>
+      <h4>S/24.90</h4>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/buffalo.png" alt="Alitas Buffalo">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Alitas Buffalo', 'imagenes/buffalo.png', '24.90', '12 alitas picantes con salsa Buffalo.')">+</button>
+        </div>
+      </div>
+      <h3>Buffalo</h3>
+      <p>12 alitas picantes con salsa Buffalo.</p>
+      <h4>S/24.90</h4>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/honey mustard.jpg.png" alt="Alitas Honey Mustard">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Honey Mustard', 'imagenes/honey mustard.jpg.png', '25.90', '12 alitas con salsa Honey Mustard.')">+</button>
+        </div>
+      </div>
+      <h3>Honey Mustard</h3>
+      <p>12 alitas con salsa Honey Mustard.</p>
+      <h4>S/25.90</h4>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/teriyaki.jpg.png" alt="Alitas Teriyaki">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Teriyaki', 'imagenes/teriyaki.jpg.png', '25.90', '12 alitas bañadas en salsa Teriyaki.')">+</button>
+        </div>
+      </div>
+      <h3>Teriyaki</h3>
+      <p>12 alitas bañadas en salsa Teriyaki.</p>
+      <h4>S/25.90</h4>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/parmesano.png" alt="Alitas Parmesano">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Parmesano', 'imagenes/parmesano.png', '26.90', '12 alitas cubiertas con queso Parmesano.')">+</button>
+        </div>
+      </div>
+      <h3>Parmesano</h3>
+      <p>12 alitas cubiertas con queso Parmesano.</p>
+      <h4>S/26.90</h4>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="img-container">
+        <img src="imagenes/acevichado.png" alt="Alitas Acevichada">
+        <div class="overlay">
+          <button class="plus-btn" type="button" onclick="agregarAlCarrito('Acevichada', 'imagenes/acevichado.png', '27.90', '12 alitas acevichadas.')">+</button>
+        </div>
+      </div>
+      <h3>Acevichada</h3>
+      <p>12 alitas acevichadas.</p>
+      <h4>S/27.90</h4>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================== TEQUEÑOS ================== -->
+<section id="tequenos" class="categoria-contenido">
+  <section class="smash-section">
+    <div class="contenedor-productos">
+
+      <!-- 1 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/tequenos con palta.png" alt="Tequeños Clásicos">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Tequeños Clásicos', 'imagenes/tequenos con palta.png', '15.90', '6 tequeños rellenos de queso acompañados de palta.')">+</button>
+          </div>
+        </div>
+        <h3>Tequeños Clásicos</h3>
+        <p>6 tequeños rellenos de queso acompañados de palta.</p>
+        <h4>S/15.90</h4>
+      </div>
+
+      <!-- 2 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/tequeno mixto.png" alt="Tequeños Mixtos">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Tequeños Mixtos', 'imagenes/tequeno mixto.png', '17.90', '6 tequeños rellenos de queso y jamón con salsa golf y palta.')">+</button>
+          </div>
+        </div>
+        <h3>Tequeños Mixtos</h3>
+        <p>6 tequeños rellenos de queso y jamón con salsa golf y palta.</p>
+        <h4>S/17.90</h4>
+      </div>
+
+      <!-- 3 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/tequenos bbq.png" alt="Tequeños BBQ">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Tequeños BBQ', 'imagenes/tequenos bbq.png', '18.90', '6 tequeños rellenos de carne Donoso con salsa BBQ.')">+</button>
+          </div>
+        </div>
+        <h3>Tequeños BBQ</h3>
+        <p>6 tequeños rellenos de carne Donoso con salsa BBQ.</p>
+        <h4>S/18.90</h4>
+      </div>
+
+      <!-- 4 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/tequenos donoso.png" alt="Tequeños Donoso">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Tequeños Donoso', 'imagenes/tequenos donoso.png', '20.90', '8 tequeños rellenos de queso acompañados de palta.')">+</button>
+          </div>
+        </div>
+        <h3>Tequeños Donoso</h3>
+        <p>8 tequeños rellenos de queso acompañados de palta.</p>
+        <h4>S/20.90</h4>
+      </div>
+
+    </div>
+  </section>
+</section>
+
+<!-- ================== BEBIDAS ================== -->
+<section id="bebidas" class="categoria-contenido">
+  <section class="smash-section">
+    <div class="contenedor-productos">
+
+      <!-- 1 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/coca.png" alt="Coca Cola">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Coca Cola', 'imagenes/coca.png', '5.90', 'Botella personal 500 ml.')">+</button>
+          </div>
+        </div>
+        <h3>Coca Cola</h3>
+        <p>Botella personal 500 ml.</p>
+        <h4>S/5.90</h4>
+      </div>
+
+      <!-- 2 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/inca.png" alt="Inca Kola">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Inca Kola', 'imagenes/inca.png', '5.90', 'Botella personal 500 ml.')">+</button>
+          </div>
+        </div>
+        <h3>Inca Kola</h3>
+        <p>Botella personal 500 ml.</p>
+        <h4>S/5.90</h4>
+      </div>
+
+      <!-- 3 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/fanta.png" alt="Fanta">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Fanta', 'imagenes/fanta.png', '5.90', 'Botella personal 500 ml.')">+</button>
+          </div>
+        </div>
+        <h3>Fanta</h3>
+        <p>Botella personal 500 ml.</p>
+        <h4>S/5.90</h4>
+      </div>
+
+      <!-- 4 -->
+      <div class="card">
+        <div class="img-container">
+          <img src="imagenes/sprite.png" alt="Sprite">
+          <div class="overlay">
+            <button class="plus-btn" type="button" onclick="agregarAlCarrito('Sprite', 'imagenes/sprite.png', '5.90', 'Botella personal 500 ml.')">+</button>
+          </div>
+        </div>
+        <h3>Sprite</h3>
+        <p>Botella personal 500 ml.</p>
+        <h4>S/5.90</h4>
+      </div>
+
+    </div>
+  </section>
+</section>
+<script>
+
+const botones = document.querySelectorAll(".categoria");
+const secciones = document.querySelectorAll(".categoria-contenido");
+
+function mostrarCategoria(categoria){
+
+    botones.forEach(btn => btn.classList.remove("active"));
+    secciones.forEach(sec => sec.classList.remove("active"));
+
+    const boton = document.querySelector(
+        `.categoria[data-categoria="${categoria}"]`
+    );
+
+    const seccion = document.getElementById(categoria);
+
+    if(boton && seccion){
+        boton.classList.add("active");
+        seccion.classList.add("active");
+
+        setTimeout(() => {
+            seccion.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 50);
+    }
+}
+
+// Clic en los botones del menú
+botones.forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        const categoria = boton.dataset.categoria;
+
+        history.replaceState(null, "", "#" + categoria);
+
+        mostrarCategoria(categoria);
+
+    });
+
+});
+
+// Cuando abre la página desde Donoso.html
+window.addEventListener("load", () => {
+
+    const hash = window.location.hash.replace("#","");
+
+    if(hash){
+        mostrarCategoria(hash);
+    }else{
+        mostrarCategoria("burgers");
+    }
+
+});
+
+</script>
+
+<script>
+    
+    function abrirproducto(nombre, imagen, precio, descripcion) {
+
+    localStorage.setItem("nombre", nombre);
+    localStorage.setItem("imagen", imagen);
+    localStorage.setItem("precio", precio);
+    localStorage.setItem("descripcion", descripcion);
+
+    window.location.href = "producto.html";
+}
+</script>
+
+</script>
+
+<script>
+  function agregarAlCarrito(nombre, imagen, precio, descripcion) {
+    // 1. Obtener el carrito actual del localStorage o crear uno nuevo vacío
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    // Convertir el precio a número
+    let precioNum = parseFloat(precio);
+
+    // 2. Comprobar si el producto ya existe en el carrito
+    let productoExistente = carrito.find(item => item.nombre === nombre);
+
+    if (productoExistente) {
+      // Si ya existe, sumamos 1 a la cantidad
+      productoExistente.cantidad += 1;
+    } else {
+      // Si no existe, lo agregamos como un nuevo objeto
+      carrito.push({
+        nombre: nombre,
+        imagen: imagen,
+        precio: precioNum,
+        descripcion: descripcion,
+        cantidad: 1
+      });
+    }
+
+    // 3. Guardar el carrito actualizado en localStorage
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
+    // 4. Redirigir directamente al apartado del carrito
+    window.location.href = "carrito.html"; // Asegúrate de colocar el nombre exacto de tu archivo HTML del carrito
+  }
+</script>
+
+<!-- ==================== FOOTER (APARTADO AMARILLO) ==================== -->
+<footer class="footer-donoso">
+
+    <div class="footer-contenido">
+
+        <!-- Logo -->
+        <div class="footer-columna marca">
+            <img src="imagenes/LOGO Y GARRA.png" alt="Donoso" class="footer-logo">
+        </div>
+
+        <!-- Información -->
+        <div class="footer-columna enlaces">
+            <h3>Información</h3>
+            <ul>
+                <li><a href="#">Nosotros</a></li>
+                <li><a href="#">Nuestros Productos</a></li>
+                <li><a href="terminosycondiciones.html">Términos y Condiciones</a></li>
+            </ul>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="footer-columna redes">
+            <h3>Redes Sociales</h3>
+
+            <div class="iconos-redes">
+                <a href="https://www.instagram.com/donoso.pe/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/Donoso.pe/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+
+                <a href="https://www.tiktok.com/@donoso.pe" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+
+            <a href="#" class="btn-reclamaciones">
+                <i class="fa-solid fa-book"></i>
+                Libro de Reclamaciones
+            </a>
+        </div>
+
+    </div>
+
+    <!-- NUEVA BARRA INFERIOR CON LOGO Y NOMBRES -->
+    <div class="footer-bottom">
+        <div class="creditos-equipo">
+            <img src="imagenes/Recurso 3.png" alt="Logo Donoso" class="logo-creditos">
+            <span>Kassandra Malpica, Natalia Escriba y Diego Ordaya</span>
+        </div>
+    </div>
+
+</footer>
+<script>
+    const menu = document.querySelector(".menu");
+    const boton = document.querySelector(".menu-toggle");
+
+    boton.addEventListener("click", () => {
+        menu.classList.toggle("active");
+
+        // Cambia el icono entre 3 líneas y la X
+        const icono = boton.querySelector("i");
+        icono.classList.toggle("fa-bars");
+        icono.classList.toggle("fa-xmark");
+    });
+</script>
+</body>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</header>
+
+</html>
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+

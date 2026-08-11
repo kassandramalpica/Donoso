@@ -1,0 +1,705 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body{
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* RESET GENERAL */
+html, body{
+    width: 100%;
+    overflow-x: hidden;
+    background: white;
+}
+
+/* BARRA */
+.cabecera{
+    width: 100%;
+    height: 90px;
+    background: #000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* MENU */
+.menu{
+    display: flex;
+    align-items: center;
+    gap: 45px;
+
+    flex: 1;
+    justify-content: center;
+}
+
+.menu a{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    position:relative;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:#E5A307;
+}
+
+.menu a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:0;
+    height:3px;
+    background:#E5A307;
+    transition:.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* ACCIONES */
+.acciones{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:25px;
+}
+
+.btn-login{
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+}
+
+.btn-login:hover{
+    color:#E5A307;
+}
+
+.btn-login::after{
+    display:none;
+}
+
+.acciones i{
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.acciones i:hover{
+    color:#E5A307;
+}
+
+/* ==================== HISTORIA ==================== */
+.historia{
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.historia-texto{
+    width:55%;
+    padding:150px 80px 40px 80px;
+    box-sizing:border-box;
+}
+
+.historia-texto h2{
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.historia-texto p{
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.historia-imagen{
+    width: 45%;
+    height: 571px;
+    margin: 90px 0 0 0;
+}
+
+.historia-imagen img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/*====================================
+      MISIÓN / VISIÓN LIMPIO
+====================================*/
+.mv-contenedor{
+    width:100%;
+    height:360px;
+    margin:0;
+    padding:0;
+    position:relative;
+    overflow:hidden;
+    border-radius:0;
+    display:block;
+}
+
+/* MISIÓN (VISIBLE) */
+.barra-mision{
+    width: 100%;
+    height: 100%;
+    background: #E5A307;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    padding: 50px 80px;
+    box-sizing: border-box;
+}
+
+/* VISIÓN (OCULTA AL INICIO) */
+.barra-vision{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.7s ease-in-out;
+    z-index: 5;
+}
+
+/* AL PASAR EL MOUSE */
+.mv-contenedor:hover .barra-vision{
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* CONTENIDO INTERNO */
+.vision-contenido{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    padding: 50px 80px;
+    box-sizing: border-box;
+}
+
+/* ICONO */
+.mv-icono{
+    width: 260px;
+    margin: 0 40px 0 110px;
+    flex-shrink: 0;
+}
+
+.mv-icono img{
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+}
+
+/* TEXTO */
+.mv-texto{
+    flex: 1;
+    text-align: center;
+    color: white;
+}
+
+.mv-texto h2{
+    font-size: 30px;
+    margin-bottom: 22px;
+    font-weight: 700;
+    text-align: justify;
+}
+
+.mv-texto p{
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 520px;
+    text-align: justify;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .mv-contenedor{
+        height: auto;
+        min-height: 420px;
+    }
+
+    .barra-mision,
+    .vision-contenido{
+        flex-direction: column;
+        gap: 25px;
+        padding: 35px 25px;
+    }
+
+    .mv-icono{
+        width: 120px;
+    }
+
+    .mv-icono img{
+        max-width: 110px;
+    }
+
+    .mv-texto h2{
+        font-size: 30px;
+    }
+
+    .mv-texto p{
+        font-size: 18px;
+    }
+}
+
+/*=========================
+        VALORES
+==========================*/
+.valores{
+    width:100%;
+    padding:60px 0;
+    background:#fff;
+    text-align:center;
+}
+
+.valores h2{
+    font-size:30px;
+    margin-bottom:60px;
+    font-weight:700;
+}
+
+.contenedor-valores{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:280px;
+    min-height:330px;
+    border-radius:18px;
+    padding:25px;
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    transition: transform .35s ease, box-shadow .35s ease;
+    cursor:pointer;
+}
+
+.card-dorado{
+    border:4px solid #E5A307;
+}
+
+.card-negro{
+    border:4px solid #000;
+}
+
+.card img{
+    width:80px;
+    height: auto;
+    margin-bottom:18px;
+}
+
+.card h3{
+    font-size:18px;
+    line-height:1.3;
+    margin-bottom:10px;
+    font-weight:700;
+}
+
+.card-dorado h3{
+    color:#E5A307;
+}
+
+.card-negro h3{
+    color:#000;
+}
+
+/* Descripción */
+.descripcion{
+    font-size:15px;
+    line-height:1.5;
+    color:#555;
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition: opacity .35s ease, max-height .35s ease;
+}
+
+/* Hover */
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.12);
+}
+
+.card:hover .descripcion{
+    opacity:1;
+    max-height:150px;
+    margin-top: 10px;
+}
+
+/* ==================== APARTADO AMARILLO (FOOTER) ==================== */
+.footer-donoso {
+    background-color: #E5A307; 
+    color: #ffffff;
+    padding: 40px 80px 0px 80px;
+    font-family: Montserrat, sans-serif;
+    box-sizing: border-box;
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; 
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-columna {
+    flex: 1;
+}
+
+.footer-logo {
+    max-height: 75px; 
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-columna h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-columna ul {
+    list-style: none !important;
+    padding: 0 !important;     
+    margin: 0;
+}
+
+.footer-columna ul li {
+    margin-bottom: 12px;
+}
+
+.footer-columna ul li a {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 15px;
+    transition: opacity 0.3s ease;
+}
+
+.footer-columna ul li a:hover {
+    color: #000000 !important; /* Cambia a color negro */
+    opacity: 1;                /* Asegura la visibilidad */
+}
+
+.iconos-redes {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.iconos-redes a {
+    color: #ffffff ;
+    font-size: 24px;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.iconos-redes a:hover {
+    color: #000000 ;
+    transform: scale(1.1);
+}
+
+.btn-reclamaciones {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff ;
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid #ffffff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-reclamaciones:hover {
+    background-color: #ffffff ;
+    color: #E5A307 ; 
+}
+
+.footer-bottom {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 15px;    
+    padding-bottom: 15px; 
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.creditos-equipo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logo-creditos {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.creditos-equipo span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1 ;
+    margin: 0 ;
+}
+
+/* ===================================================
+   RESPONSIVE MÓVIL (NOSOTROS) - ESTILO DONOSO
+   =================================================== */
+
+/* Ocultar botón hamburguesa por defecto en Desktop */
+.menu-toggle {
+    display: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Media Query para Celulares / Pantallas Pequeñas */
+@media screen and (max-width: 768px) {
+
+    /* --- CABECERA Y NAVEGACIÓN --- */
+    .cabecera {
+        padding: 0 15px;
+        height: 75px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* 1. Botón 3 líneas: PRIMERO a la izquierda */
+    .menu-toggle {
+        display: block !important;
+        order: 1;
+        font-size: 18px;
+        color: #fff;
+        margin-right: 10px;
+    }
+
+    /* 2. Logo: SEGUNDO */
+    .logo {
+        order: 2;
+        margin-right: auto;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    /* 3. Menú desplegable fullscreen */
+    .menu {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 40px;
+        gap: 25px;
+        transition: left 0.4s ease;
+        z-index: 999;
+    }
+
+    .menu.active {
+        left: 0;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+
+    /* 4. Acciones (Iniciar sesión + Carrito) al final */
+    .acciones {
+        order: 3;
+        gap: 15px;
+    }
+
+    .acciones .btn-login {
+        font-size: 12px;
+    }
+
+    /* --- SECCIÓN HISTORIA --- */
+    .historia {
+        flex-direction: column;
+        margin-top: 75px; /* Compensa la cabecera fija */
+    }
+
+    .historia-texto {
+        width: 100%;
+        padding: 30px 20px 20px 20px;
+    }
+
+    .historia-texto h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .historia-texto p {
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    .historia-imagen {
+        width: 100%;
+        height: 300px;
+        margin: 0;
+    }
+
+    /* --- MISIÓN / VISIÓN --- */
+    .mv-contenedor {
+        height: auto;
+        min-height: auto;
+    }
+
+    .barra-mision,
+    .vision-contenido {
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .mv-icono {
+        width: 100px;
+        margin: 0;
+    }
+
+    .mv-icono img {
+        max-width: 100px;
+    }
+
+    .mv-texto h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .mv-texto p {
+        font-size: 15px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    /* --- SECCIÓN VALORES --- */
+    .valores {
+        padding: 40px 20px;
+    }
+
+    .valores h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .contenedor-valores {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+        min-height: auto;
+        padding: 25px 20px;
+    }
+
+    /* En pantallas táctiles las descripciones se mantienen siempre visibles */
+    .descripcion {
+        opacity: 1 !important;
+        max-height: 200px !important;
+        margin-top: 10px;
+    }
+
+    /* --- FOOTER --- */
+    .footer-donoso {
+        padding: 30px 20px 0px 20px;
+    }
+
+    .footer-contenido {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .footer-columna {
+        width: 100%;
+    }
+
+    .iconos-redes {
+        justify-content: center;
+    }
+
+    .creditos-equipo {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+}
